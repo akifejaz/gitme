@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { ArrowUpRight, ArrowRight } from 'lucide-react'
-import { articles, projectGroups, ocxVideo, ocxSchedule } from '../library.js'
+import { articles, projectGroups, ocxVideo, ocxSchedule, pages, writingPaths, writingCategory } from '../library.js'
 import { person } from '../../userConfig.js'
 
 function Out({ href, children }) {
@@ -12,40 +12,30 @@ function Out({ href, children }) {
     )
 }
 
-export function Writing() {
-    const [filter, setFilter] = useState('All')
-    const choices = ['All', 'Articles', 'Notes', 'Talks', 'Benchmarks', 'Research']
-    useEffect(() => {
-        function sync() {
-            const hash = window.location.hash.slice(1).toLowerCase()
-            const selected = choices.find((c) => c.toLowerCase() === (hash === 'essays' ? 'articles' : hash))
-            setFilter(selected || 'All')
-        }
-        sync()
-        window.addEventListener('hashchange', sync)
-        return () => window.removeEventListener('hashchange', sync)
-    }, [])
+const introductions = {
+    All: 'Board bring-up notes, benchmark results, research papers and talks. I also write about Linux and AI.',
+    Articles: 'Longer pieces on RISC-V, operating systems and AI, from porting a microkernel to running a model locally.',
+    Notes: 'Short proposals and technical discussions. My ThreadX testing proposal covers how a GitHub check could send a build to a physical RISC-V board in the Cloud-V lab.',
+    Talks: 'Recordings and conference materials from OCX Webinar Week and RISC-V Summit Europe.',
+    Benchmarks: 'How do RISC-V boards compare? These reports cover single-core and multicore performance across several benchmark suites.',
+    Research: 'Conference papers, journal articles and my undergraduate thesis on designing an AI accelerator for RISC-V.',
+}
+
+export function Writing({ route }) {
+    const filter = writingCategory(route)
     const visible = articles.filter((item) => filter === 'All' || item.category === filter)
     return (
         <div className="inner" id="blogs">
             <div className="pageHead">
                 <div>
-                    <h1>Writing &amp; talks</h1>
-                    <p className="intro">
-                        Board bring-up notes, benchmark results, research papers and talks. I also write about
-                        Linux and AI.
-                    </p>
+                    <h1>{pages[route][0]}</h1>
+                    <p className="intro">{introductions[filter]}</p>
                 </div>
             </div>
             <div className="filters" id="publications" aria-label="Filter the archive">
-                {choices.map((c) => (
-                    <a
-                        href={c === 'All' ? '#all' : '#' + c.toLowerCase()}
-                        key={c}
-                        aria-current={filter === c ? 'true' : undefined}
-                        onClick={() => setFilter(c)}
-                    >
-                        {c}
+                {writingPaths.map((path) => (
+                    <a href={path} key={path} aria-current={route === path ? 'page' : undefined}>
+                        {writingCategory(path)}
                     </a>
                 ))}
             </div>

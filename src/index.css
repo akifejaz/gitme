@@ -169,7 +169,7 @@ nav {
 nav a {
     padding: 9px 0;
 }
-nav a[aria-current='page'] {
+nav a[aria-current] {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 5px;
@@ -312,11 +312,11 @@ footer div {
     font-size: 14px;
     font-weight: 540;
 }
-.filters :is([aria-current='true'], [aria-pressed='true']) {
+.filters :is([aria-current='page'], [aria-pressed='true']) {
     background: var(--ink);
     color: var(--paper);
 }
-.filters :is(a, button):not([aria-current='true'], [aria-pressed='true']):hover,
+.filters :is(a, button):not([aria-current='page'], [aria-pressed='true']):hover,
 .projectNav > a:hover {
     background: var(--subtle);
 }
@@ -630,7 +630,7 @@ body:has(dialog[open]) {
         padding: 15px 0;
         font-size: 16px;
     }
-    nav a[aria-current='page']:after {
+    nav a[aria-current]:after {
         display: none;
     }
     .pageHead,

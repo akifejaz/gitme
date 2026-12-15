@@ -74,11 +74,11 @@ export function findAnswer(question, previous = '') {
     const onTopic = (item) => !id || mentions(normalized(item.title), id)
     if (/\b(ocx|webinar|youtube|recording)\b/.test(q) ||
         (id === 'threadx' && /watch|video/.test(q))) {
-        return answer('Akif presented “' + webinar.title + '” at OCX Webinar Week on 4 November 2026. He covered the RV32 and RV64 ports, QEMU, and testing on physical boards.', [['Watch on YouTube', ocxVideo], ['All talks', '/writing/#talks']], 'threadx')
+        return answer('Akif presented “' + webinar.title + '” at OCX Webinar Week on 4 November 2026. He covered the RV32 and RV64 ports, QEMU, and testing on physical boards.', [['Watch on YouTube', ocxVideo], ['All talks', '/writing/talks/']], 'threadx')
     }
     if (/\b(papers?|publications?|published|researchgate|research|thesis)\b/.test(q)) {
         const items = research.filter((a) => onTopic(a) && (!q.includes('thesis') || a.channel.includes('Thesis')))
-        if (items.length === 1) return answer(items[0].title + ' (' + items[0].date + '). ' + (items[0].summary || ''), [['Read on ResearchGate', items[0].href], ['All research', '/writing/#research']], id)
+        if (items.length === 1) return answer(items[0].title + ' (' + items[0].date + '). ' + (items[0].summary || ''), [['Read on ResearchGate', items[0].href], ['All research', '/writing/research/']], id)
         return answer('Akif’s ResearchGate profile lists ' + research.length + ' publications. They cover ThreadX, automated RISC-V software porting, network faults, AI accelerator design, and IoT supply chains.', research.map(articleLink), 'research')
     }
     if (/\b(talks?|presentations?|summit|posters?|conference)\b/.test(q)) {
@@ -88,7 +88,7 @@ export function findAnswer(question, previous = '') {
     if (/\b(articles?|blogs?|wrote|writing|essays?|benchmarks?|benchmarking|posts?)\b/.test(q) || q.includes('written about')) {
         const kind = /benchmark/.test(q) ? 'Benchmarks' : 'Articles'
         const items = byCategory(kind).filter(onTopic)
-        if (items.length) return answer(kind === 'Benchmarks' ? 'Akif compared RISC-V boards using several benchmark suites.' : 'Akif writes about systems programming, RISC-V, Linux, and AI. Here are articles from his archive.', [...items.slice(0, 4).map(articleLink), ['Writing archive', '/writing/#' + kind.toLowerCase()]], id || 'writing')
+        if (items.length) return answer(kind === 'Benchmarks' ? 'Akif compared RISC-V boards using several benchmark suites.' : 'Akif writes about systems programming, RISC-V, Linux, and AI. Here are articles from his archive.', [...items.slice(0, 4).map(articleLink), ['Writing archive', '/writing/' + kind.toLowerCase() + '/']], id || 'writing')
     }
     if (/\b(contact|email|e mail|reach|hire|hiring|meeting|call|collaborate|linkedin)\b/.test(q)) {
         return answer('You can reach Akif at ' + person.email + ' or use his calendar to arrange a call.', [['Email Akif', 'mailto:' + person.email], ['Book a call', person.meetingLink], ['LinkedIn', person.linkedin]])
@@ -117,7 +117,7 @@ export function findAnswer(question, previous = '') {
     }
     if (/\b(current|currently|now|working on|projects?|focus|risc v|riscv|lately|recently)\b/.test(q) || q.includes('does akif do')) return current()
     if (/interest|goal|aim|mission|passion|curious|likes?|learn/.test(q)) {
-        return answer('Akif is interested in computer architecture, operating systems, and running AI models on everyday hardware. He loves contributing to open source and writing about what he learns.', [['Bio', '/#about'], ['Articles', '/writing/#articles']])
+        return answer('Akif is interested in computer architecture, operating systems, and running AI models on everyday hardware. He loves contributing to open source and writing about what he learns.', [['Bio', '/#about'], ['Articles', '/writing/articles/']])
     }
     if (/^(hi|hello|hey|who is akif( ejaz)?|who is he|tell me about (akif( ejaz)?|him)|introduce akif)$/.test(q) || /where .*based|location|where .*live|where .*from/.test(q)) {
         return answer('Akif Ejaz is a Senior Engineer at 10xEngineers in Lahore, Pakistan. He maintains the RISC-V ports of Eclipse ThreadX and leads Eclipse Atesor. He loves open source and writing.', [about, ['Current work', '/#projects']], 'bio')

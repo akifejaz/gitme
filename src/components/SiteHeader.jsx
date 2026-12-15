@@ -123,7 +123,7 @@ export default function SiteHeader({ route }) {
             )}
             <nav aria-label="Main" id="nav" className={expanded ? 'expanded' : ''}>
                 {links.map(([url, name]) => (
-                    <a key={url} href={url} aria-current={route === url ? 'page' : undefined}>
+                    <a key={url} href={url} aria-current={route === url ? 'page' : route.startsWith(url) ? 'location' : undefined}>
                         {name}
                     </a>
                 ))}

@@ -1,5 +1,6 @@
 import React from 'react'
 import { ArrowUpRight, ArrowUp } from 'lucide-react'
+import { writingPaths } from './library.js'
 import { person } from '../userConfig.js'
 import SiteHeader from './components/SiteHeader.jsx'
 import GitMeChat from './components/GitMeChat.jsx'
@@ -10,7 +11,7 @@ import Profile from './pages/ProfilePage.jsx'
 
 const views = {
     '/': HomePage,
-    '/writing/': Writing,
+    ...Object.fromEntries(writingPaths.map((path) => [path, Writing])),
     '/projects/': Projects,
     '/about/': About,
     '/profile/': Profile,
@@ -18,7 +19,8 @@ const views = {
 }
 
 export default function App({ route }) {
-    const View = views[route] || HomePage
+    const View = views[route]
+    if (!View) return <main className="shell inner"><h1>Page not found</h1><a href="/">Return home</a></main>
     return (
         <>
             <div className="siteBody">
@@ -27,7 +29,7 @@ export default function App({ route }) {
                 </a>
                 <SiteHeader route={route} />
                 <main id="main" className="shell">
-                    <View />
+                    <View route={route} />
                 </main>
                 <footer className="shell">
                     <a className="contact" href={'mailto:' + person.email}>

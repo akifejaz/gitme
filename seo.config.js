@@ -6,38 +6,69 @@ const escape = (s) =>
     s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 
 export function head(path) {
-    const [label, summary] = pages[path]
-    const title = escape(path === '/' ? 'Akif Ejaz · Systems, firmware, and AI' : label + ' · Akif Ejaz')
+    const [label, summary, preferredTitle] = pages[path]
+    const title = escape(preferredTitle)
     const url = origin + path
-    const schema = {
-        '@context': 'https://schema.org',
-        '@type': path === '/about/' ? 'ProfilePage' : 'WebPage',
-        name: label,
+    const home = origin + '/'
+    const image = origin + '/akif.jpg'
+    const profile = {
+        '@type': 'Person',
+        '@id': home + '#akif',
+        name: person.name,
+        url: home,
+        image,
+        jobTitle: 'Senior Engineer',
+        worksFor: { '@type': 'Organization', name: '10xEngineers' },
+        alumniOf: { '@type': 'CollegeOrUniversity', name: 'Information Technology University, Lahore' },
+        sameAs: [person.github, person.linkedin, person.medium, person.research, committer],
+    }
+    const site = {
+        '@type': 'WebSite',
+        '@id': home + '#website',
+        name: person.name,
+        url: home,
+        publisher: { '@id': profile['@id'] },
+    }
+    const isArchive = path.startsWith('/writing/')
+    const page = {
+        '@type': path === '/about/' ? 'ProfilePage' : isArchive || path === '/projects/' ? 'CollectionPage' : 'WebPage',
+        '@id': url + '#page',
+        name: preferredTitle,
         description: summary,
         url,
-        [path === '/about/' ? 'mainEntity' : 'author']: {
-            '@type': 'Person',
-            '@id': origin + '/#akif',
-            name: person.name,
-            url: origin + '/',
-            image: origin + '/akif.jpg',
-            ...(path === '/about/' && {
-                jobTitle: 'Senior Engineer',
-                worksFor: { '@type': 'Organization', name: '10xEngineers' },
-            }),
-            alumniOf: { '@type': 'CollegeOrUniversity', name: 'Information Technology University, Lahore' },
-            sameAs: [person.github, person.linkedin, person.medium, person.research, committer],
-        },
+        inLanguage: 'en',
+        isPartOf: { '@id': site['@id'] },
+        [path === '/about/' ? 'mainEntity' : 'author']: profile,
+    }
+    if (path === '/' || path === '/about/') {
+        page.primaryImageOfPage = { '@type': 'ImageObject', contentUrl: image, caption: person.name }
+    }
+    if (path !== '/') {
+        const trail = [['Home', home]]
+        if (isArchive && path !== '/writing/') trail.push(['Writing & talks', origin + '/writing/'])
+        trail.push([label, url])
+        page.breadcrumb = {
+            '@type': 'BreadcrumbList',
+            itemListElement: trail.map(([name, item], index) => ({
+                '@type': 'ListItem', position: index + 1, name, item,
+            })),
+        }
+    }
+    const schema = {
+        '@context': 'https://schema.org',
+        '@graph': path === '/' ? [site, page] : [page],
     }
     return [
         '<title>' + title + '</title>',
         '<link rel="canonical" href="' + url + '">',
         '<meta name="description" content="' + escape(summary) + '">',
+        '<meta name="robots" content="max-image-preview:large">',
+        '<meta property="og:site_name" content="' + escape(person.name) + '">',
         '<meta property="og:title" content="' + title + '">',
         '<meta property="og:url" content="' + url + '">',
         '<meta property="og:description" content="' + escape(summary) + '">',
-        '<meta property="og:type" content="website">',
-        '<meta property="og:image" content="' + origin + '/akif.jpg">',
+        '<meta property="og:type" content="' + (path === '/about/' ? 'profile' : 'website') + '">',
+        '<meta property="og:image" content="' + image + '">',
         '<meta property="og:image:alt" content="Akif Ejaz">',
         '<meta name="twitter:card" content="summary">',
         '<script type="application/ld+json">' +

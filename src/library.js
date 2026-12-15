@@ -361,30 +361,70 @@ export const patches = [
     return { project, title, href, ref }
 })
 
+// Label, page description, and preferred search title.
 export const pages = {
     '/': [
         'Akif Ejaz',
-        'Akif Ejaz is a Senior Engineer at 10xEngineers. He maintains the RISC-V ports of Eclipse ThreadX, leads Eclipse Atesor, and writes about systems and AI.',
+        'Akif Ejaz is a systems and firmware engineer in Lahore, Pakistan. He writes about RISC-V, real-time operating systems and running AI on everyday hardware.',
+        'Akif Ejaz · Senior Systems & Firmware Engineer',
     ],
     '/writing/': [
         'Writing & talks',
-        'My articles, board benchmarks, research papers and talks on RISC-V, Linux, real-time systems and AI.',
+        'Articles, talks, research papers and benchmark results by Akif Ejaz on RISC-V, operating systems, embedded software and AI.',
+        'Writing & Talks · Akif Ejaz',
+    ],
+    '/writing/articles/': [
+        'Articles',
+        'Articles by Akif Ejaz on porting seL4, running ThreadX on RISC-V, understanding Linux distributions and working with local AI models.',
+        'Articles on RISC-V, Linux & AI · Akif Ejaz',
+    ],
+    '/writing/notes/': [
+        'Notes',
+        'Engineering notes by Akif Ejaz, including a proposal to run Eclipse ThreadX tests on physical RISC-V boards through Cloud-V.',
+        'Engineering Notes · Akif Ejaz',
+    ],
+    '/writing/talks/': [
+        'Talks',
+        'Watch Akif Ejaz’s OCX webinar on Eclipse ThreadX for RISC-V and explore his RISC-V Summit Europe sessions on ThreadX and Eclipse Atesor.',
+        'RISC-V Talks & Webinars · Akif Ejaz',
+    ],
+    '/writing/benchmarks/': [
+        'Benchmarks',
+        'RISC-V board benchmarks by Akif Ejaz, including the Milk-V Megrez and comparisons using SPEC CPU 2017, CoreMark, UnixBench and Geekbench.',
+        'RISC-V Board Benchmarks · Akif Ejaz',
+    ],
+    '/writing/research/': [
+        'Research',
+        'Research papers and a thesis by Akif Ejaz and collaborators on RISC-V, real-time operating systems, AI accelerators and IoT security.',
+        'Research Papers & Thesis · Akif Ejaz',
     ],
     '/projects/': [
         'Projects',
-        'Current work on ThreadX, Atesor and Cloud-V, plus personal projects and upstream contributions.',
+        'Explore Akif Ejaz’s work on Eclipse ThreadX, Eclipse Atesor and Cloud-V, along with personal projects and contributions to seL4, Linux and Spike.',
+        'Systems & Embedded Software Projects · Akif Ejaz',
     ],
     '/about/': [
         'About me',
-        'What I’m working on at 10xEngineers, what I write about, the things I build outside work, and how I got into systems engineering.',
+        'Akif Ejaz is a Senior Engineer at 10xEngineers in Lahore. He maintains RISC-V ports of Eclipse ThreadX and leads Eclipse Atesor. Read about his work and background.',
+        'About Akif Ejaz · Systems & Firmware Engineer',
     ],
-    '/profile/': ['Contributions', 'My public pull requests and issues across open source projects.'],
+    '/profile/': [
+        'Contributions',
+        'Browse Akif Ejaz’s public GitHub pull requests and issues. Filter by project, search the changes and see which patches were merged.',
+        'Open Source Contributions · Akif Ejaz',
+    ],
     '/play/': [
         'The 15 puzzle',
-        'Slide fifteen numbered tiles into order. A small, playable companion to my puzzle solver.',
+        'Play the sliding 15 puzzle in your browser. Arrange the tiles in order, shuffle the board or explore Akif Ejaz’s solver on GitHub.',
+        'Play the 15 Puzzle · Akif Ejaz',
     ],
 }
+
+export const writingPaths = Object.keys(pages).filter((path) => path.startsWith('/writing/'))
+export const writingCategory = (path) => path === '/writing/' ? 'All' : pages[path][0]
+
 export function routeFor(path) {
-    const key = '/' + path.split('/').filter(Boolean).join('/') + '/'
-    return Object.hasOwn(pages, key) ? key : '/'
+    const clean = path.replace(/\/index\.html$/, '/').replace(/\/?$/, '/')
+    if (clean === '/home/' || clean === '/gitme/') return '/'
+    return Object.hasOwn(pages, clean) ? clean : null
 }

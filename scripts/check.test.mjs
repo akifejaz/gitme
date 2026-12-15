@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { access, readFile } from 'node:fs/promises'
-import { pages, articles, projects, patches, routeFor, currentWork, projectGroups, ocxVideo } from '../src/library.js'
+import { pages, articles, projects, patches, routeFor, currentWork, projectGroups, ocxVideo, writingPaths, writingCategory } from '../src/library.js'
 import { neighbors, opening, solved, swap, shuffle } from '../src/puzzle.js'
 
 const render = (path) => readFile('dist' + path + 'index.html', 'utf8')
@@ -19,7 +19,7 @@ for (const path of [...Object.keys(pages), '/home/', '/gitme/']) {
                 continue
             }
             const dest = await render(pathname)
-            if (hash && !['#all', '#research', '#talks', '#notes', '#articles', '#benchmarks'].includes(hash)) {
+            if (hash) {
                 assert.ok(dest.includes('id="' + hash.slice(1) + '"'), href + ' not found')
             }
         }
@@ -113,7 +113,7 @@ test('Research lists each ResearchGate entry, and Talks has the OCX recording', 
     const ids = papers.map(({ href }) => href.match(/researchgate\.net\/publication\/(\d+)/)?.[1])
     assert.deepEqual(ids, ['408474392', '408460757', '392136748', '408460440', '397138073'])
     const archive = await render('/writing/')
-    assert.match(archive, /href="#articles"/)
+    assert.ok(archive.includes('href="/writing/articles/"'))
     assert.doesNotMatch(archive, /href="#essays"/)
     assert.ok(articles.some((a) => a.category === 'Talks' && a.href === ocxVideo))
     for (const path of ['/', '/writing/', '/about/']) assert.ok((await render(path)).includes(ocxVideo))
@@ -147,4 +147,87 @@ test('the assistant has sourced answers on static pages without a model or API k
     const reply = await answerQuestion('Tell me more about it', [{ topic: 'atesor' }], new AbortController().signal)
     assert.match(reply.text, /Atesor/)
     assert.ok(reply.links.some(([, href]) => href === 'https://eclipse.dev/atesor/'))
+})
+
+test('sitemap contains only canonical, crawlable pages reachable from home', async () => {
+    const base = 'https://akifejaz.dev'
+    const paths = Object.keys(pages)
+    const sitemap = await readFile('dist/sitemap.xml', 'utf8')
+    const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url)
+    assert.deepEqual(locations.sort(), paths.map((path) => base + path).sort())
+    const robots = await readFile('dist/robots.txt', 'utf8')
+    assert.ok(robots.includes('Sitemap: ' + base + '/sitemap.xml'))
+    assert.doesNotMatch(robots, /^Disallow:\s*\//mi)
+    assert.equal(routeFor('/does-not-exist/'), null)
+    assert.match(await readFile('dist/404.html', 'utf8'), /name="robots" content="noindex"/)
+    const seen = new Set(['/'])
+    for (const path of seen) {
+        const html = await render(path)
+        for (const [, href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
+            const url = new URL(href, base + path)
+            if (url.origin === base && url.pathname.endsWith('/')) seen.add(url.pathname)
+        }
+    }
+    assert.deepEqual([...seen].sort(), paths.sort())
+})
+
+test('titles, descriptions and structured data agree with each page before JavaScript', async () => {
+    const titles = new Set()
+    const descriptions = new Set()
+    const base = 'https://akifejaz.dev'
+    for (const [path, [, description, title]] of Object.entries(pages)) {
+        const html = await render(path)
+        const head = html.split('</head>')[0]
+        const one = (pattern) => {
+            const matches = [...head.matchAll(pattern)]
+            assert.equal(matches.length, 1, path + ' ' + pattern)
+            return matches[0][1].replaceAll('&amp;', '&')
+        }
+        assert.equal(one(/<title>([^<]+)<\/title>/g), title)
+        assert.equal(one(/<meta name="description" content="([^"]+)"/g), description)
+        assert.equal(one(/<link rel="canonical" href="([^"]+)"/g), base + path)
+        assert.equal(one(/<meta property="og:url" content="([^"]+)"/g), base + path)
+        assert.equal(one(/<meta property="og:title" content="([^"]+)"/g), title)
+        assert.doesNotMatch(head, /noindex|nofollow|localhost|127\.0\.0\.1|GitMe/i)
+        const graph = JSON.parse(one(/<script type="application\/ld\+json">([^<]+)<\/script>/g))['@graph']
+        const page = graph.find((node) => node['@id'] === base + path + '#page')
+        assert.equal(page.url, base + path)
+        assert.equal(page.name, title)
+        assert.equal(page.description, description)
+        assert.equal((page.author || page.mainEntity)['@id'], base + '/#akif')
+        if (path === '/') {
+            const site = graph.find((node) => node['@type'] === 'WebSite')
+            assert.equal(site.name, 'Akif Ejaz')
+            assert.equal(site.url, base + '/')
+        } else {
+            const trail = page.breadcrumb.itemListElement
+            assert.equal(trail.at(-1).item, page.url)
+            for (const step of trail) assert.ok(Object.hasOwn(pages, new URL(step.item).pathname))
+        }
+        if (path === '/about/') {
+            assert.equal(page['@type'], 'ProfilePage')
+            assert.equal(page.mainEntity.name, 'Akif Ejaz')
+        }
+        titles.add(title)
+        descriptions.add(description)
+    }
+    assert.equal(titles.size, Object.keys(pages).length)
+    assert.equal(descriptions.size, titles.size)
+})
+
+test('writing categories have distinct HTML, stable URLs and direct links to every source', async () => {
+    const topics = new Set(articles.map((item) => item.category))
+    assert.equal(writingPaths.length, topics.size + 1)
+    for (const path of writingPaths) {
+        const html = await render(path)
+        const category = writingCategory(path)
+        assert.equal(routeFor(path + 'index.html'), path)
+        assert.equal(routeFor(path.slice(0, -1)), path)
+        assert.ok(html.includes('href="' + path + '" aria-current="page"'))
+        for (const dest of writingPaths) assert.ok(html.includes('href="' + dest + '"'))
+        const items = articles.filter((a) => category === 'All' || category === a.category)
+        assert.ok(items.length)
+        assert.equal(html.match(/<article>/g)?.length, items.length)
+        for (const item of items) assert.ok(html.includes('href="' + item.href + '"'), item.href)
+    }
 })
