@@ -1,4 +1,3 @@
-import React from 'react'
 import { ArrowUpRight, ArrowRight } from 'lucide-react'
 import { articles, projectGroups, ocxVideo, ocxSchedule, pages, writingPaths, writingCategory } from '../library.js'
 import { person } from '../../userConfig.js'

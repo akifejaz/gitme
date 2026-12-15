@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { MessageSquare, Send, X } from 'lucide-react'
 import { answerQuestion, suggestions } from '../ask.js'
 

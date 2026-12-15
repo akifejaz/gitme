@@ -1,4 +1,3 @@
-import React from 'react'
 import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react'
 import { person } from '../../userConfig.js'
 import { articles, currentWork, featuredPersonal, lead, committer } from '../library.js'
@@ -55,7 +54,7 @@ export default function HomePage() {
                     <h2 id="writing-title">writing &amp; talks</h2>
                     <a href="/writing/">Full archive</a>
                 </div>
-                <ul className="entries publications">
+                <ul className="entries">
                     {articles.slice(0, 6).map(({ date, title, channel, href }) => (
                         <li key={href}>
                             <a href={href}>

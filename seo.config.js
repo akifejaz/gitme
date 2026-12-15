@@ -1,7 +1,7 @@
 import { person } from './userConfig.js'
 import { articles, projects, pages, committer, lead } from './src/library.js'
 
-export const origin = 'https://akifejaz.dev'
+const origin = 'https://akifejaz.dev'
 const escape = (s) =>
     s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 

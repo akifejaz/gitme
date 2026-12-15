@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import { person } from '../../userConfig.js'
 import snapshot from '../activity.json'
 
-const api =
-    'https://api.github.com/search/issues?q=author%3Aakifejaz+is%3Apublic&sort=created&order=desc&per_page=100'
+const author = 'author%3A' + person.handle
+const api = 'https://api.github.com/search/issues?q=' + author + '+is%3Apublic&sort=created&order=desc&per_page=100'
+
 export default function ProfilePage() {
     const [rows, setRows] = useState(snapshot)
     const [live, setLive] = useState(false)
@@ -48,7 +50,7 @@ export default function ProfilePage() {
             <h1>Contributions</h1>
             <p className="intro">
                 My public pull requests and issues. You can also browse my{' '}
-                <a href="https://github.com/search?q=author%3Aakifejaz&type=discussions">
+                <a href={'https://github.com/search?q=' + author + '&type=discussions'}>
                     GitHub discussions
                 </a>
                 .

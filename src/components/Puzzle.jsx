@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Shuffle, Undo2 } from 'lucide-react'
 
 import { complete, opening, shuffle, solved, swap, neighbors } from '../puzzle.js'

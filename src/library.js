@@ -4,11 +4,11 @@ const cloud = 'https://cloud-v.co/blog/risc-v-1/'
 const git = 'https://github.com/'
 const mine = links.person.github + '/'
 const eu = 'https://cfp.riscv-europe.org/eu-summit-2026/talk/'
-export const atesor = 'https://eclipse.dev/atesor/'
+const atesor = 'https://eclipse.dev/atesor/'
 export const lead = 'https://projects.eclipse.org/projects/openhw.atesor/who'
 export const committer = 'https://projects.eclipse.org/projects/iot.threadx/CM/akifejaz'
 export const sel4 = 'https://docs.sel4.systems/Hardware/bananapi-f3.html'
-export const kernel = git + 'torvalds/linux/commit/28d21dfcea0121afec04451733a6c553fd319c8e'
+const kernel = git + 'torvalds/linux/commit/28d21dfcea0121afec04451733a6c553fd319c8e'
 export const suite = git + 'eclipse-threadx/threadx/pull/717'
 export const source = mine + '15_puzzle'
 
@@ -219,7 +219,7 @@ export const projects = [
         'A single-precision result on RV64 was coming back with the wrong upper 32 bits. I fixed the sign extension in Spike and contributed three other instruction fixes that month.',
         git + 'riscv-software-src/riscv-isa-sim/pull/2391',
         'See the fix',
-        git + 'riscv-software-src/riscv-isa-sim/pulls?q=is%3Apr+author%3Aakifejaz+is%3Amerged',
+        git + 'riscv-software-src/riscv-isa-sim/pulls?q=is%3Apr+author%3A' + links.person.handle + '+is%3Amerged',
         'All patches',
     ],
     [
@@ -335,7 +335,7 @@ function selectProjects(ids) {
 export const currentWork = selectProjects(['threadx', 'atesor', 'cloud'])
 export const featuredPersonal = selectProjects(['spec', 'schdoc', 'qemu', 'verify'])
 const contributions = selectProjects(['sel4', 'linux', 'spike'])
-export const personalProjects = [
+const personalProjects = [
     ...featuredPersonal,
     ...projects.filter((item) => ![...currentWork, ...contributions, ...featuredPersonal].includes(item)),
 ]

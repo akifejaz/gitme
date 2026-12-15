@@ -1,4 +1,3 @@
-import React from 'react'
 import { ArrowUpRight, ArrowUp } from 'lucide-react'
 import { writingPaths } from './library.js'
 import { person } from '../userConfig.js'

@@ -1,11 +1,11 @@
-// Public details and links carried forward from the original site.
+const handle = 'akifejaz'
+
 export const person = {
     name: 'Akif Ejaz',
-    handle: 'akifejaz',
-
+    handle,
     email: 'akifejaz40@gmail.com',
     linkedin: 'https://linkedin.com/in/akifejaz',
-    github: 'https://github.com/akifejaz',
+    github: 'https://github.com/' + handle,
     meetingLink: 'https://calendar.app.google/sy4dWwRgVtXLHfBV6',
 
     medium: 'https://medium.com/@akifejaz',

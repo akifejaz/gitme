@@ -1,4 +1,3 @@
-import React from 'react'
 import { ArrowUpRight, CalendarDays } from 'lucide-react'
 import { person, credentials, boardArticle, thesis, threadArticle } from '../../userConfig.js'
 import { lead, committer, sel4, suite, source, patches, ocxVideo } from '../library.js'

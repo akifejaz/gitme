@@ -1,23 +1,21 @@
 # Akif Ejaz
 
-Source for [akifejaz.dev](https://akifejaz.dev/). The site uses React and Vite. GitHub Pages serves pre-rendered HTML for every page, including the previous /home/ and /profile/ links.
+[akifejaz.dev](https://akifejaz.dev/) is a React and Vite site. The production build renders every page as HTML so readers and crawlers can follow links before JavaScript loads.
 
 ## Local development
 
-Use Node 22. Run `npm ci`, then `npm run dev`. To check a release, run `npm run build`, `npm test` and `npm run preview`.
+Use Node.js 22 and install the locked dependencies with `npm ci`. Run `npm run dev` while editing. To check the production output, run `npm run build`, then `npm test` and `npm run preview`.
 
-## Editing
+## Content and assets
 
-- Public contact links, credentials and original publication URLs live in `userConfig.js`.
-- Edit `src/library.js` for writing, project descriptions and page metadata. The build generates the archive, RSS, JSON-LD, sitemap, robots and llms.txt from these entries.
-- The public activity view fetches GitHub's unauthenticated search results and falls back to `src/activity.json`. The snapshot holds only titles, public links, dates and states.
-- The original CV is in `public/cv/akifejaz.pdf`. The header uses a print of Akif’s camera SVG. Only the cropped WebP ships. About and social previews use his public GitHub photo. The three inline SVG illustrations in HomePage.jsx use the site’s theme colors.
-- The theme switch remembers the reader's preference. Search is local. The site keeps the original GoatCounter analytics configuration.
+- Edit `userConfig.js` for contact details, credentials and publication links.
+- Replace `public/cv/akifejaz.pdf` in place to keep existing CV links working. The footer, About page, search and Ask use the same URL.
+- Edit `src/library.js` for projects, publications, archive categories and page metadata. The About page and social previews use `public/akif.jpg`.
+- Search runs locally. Ask uses the site content in `src/ask.js` and can use an on-device model when one is available. Conversation history stays in the current browser tab.
+- Contributions refresh from GitHub. The public snapshot in `src/activity.json` supplies the initial HTML and remains visible when the request fails.
 
-## Board illustration
+## Publishing and search
 
-The homepage shows a custom schematic illustration of the [Banana Pi BPI-F3](https://docs.banana-pi.org/en/BPI-F3/BananaPi_BPI-F3). The accessible boot replay follows the [seL4 platform notes](https://docs.sel4.systems/Hardware/bananapi-f3.html) and ends with the serial result quoted in Akif’s article. It runs locally with illustrative timings. Reduced-motion readers go straight to the result.
+Pushes to `main` run the GitHub Pages workflow. It installs dependencies, builds the site, runs the tests and publishes only `dist/`.
 
-## Deployment
-
-Pushing to main runs the Pages workflow. It installs from the lockfile, produces the site, runs the checks and publishes only `dist/`. No API credentials are needed in the browser or during the build.
+`scripts/render.mjs` renders the canonical routes and the older `/home/` and `/gitme/` aliases. `public/theme-init.js` preserves older bookmarked sections. `seo.config.js` generates page titles, descriptions, canonical links, structured data, the sitemap, robots.txt, RSS and llms.txt. Change the sources and rebuild to update these files.

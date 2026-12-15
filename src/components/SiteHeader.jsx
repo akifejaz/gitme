@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Moon, Search, Sun, X, Menu, ArrowRight } from 'lucide-react'
 import { articles, projects, pages, patches } from '../library.js'
 import { person } from '../../userConfig.js'

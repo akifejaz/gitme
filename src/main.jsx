@@ -1,4 +1,3 @@
-import React from 'react'
 import { hydrateRoot, createRoot } from 'react-dom/client'
 import App from './App.jsx'
 import { pages, routeFor } from './library.js'
