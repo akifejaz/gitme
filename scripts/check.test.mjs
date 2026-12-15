@@ -69,20 +69,25 @@ test('home gives a short bio with a direct path to the longer personal page', as
         'operating systems', 'AI models', 'Senior Engineer', '10xEngineers', 'Eclipse ThreadX', 'Eclipse Atesor', 'project lead'])
         assert.ok(intro.includes(term), term)
     assert.doesNotMatch(intro, /make systems programming easier to learn/)
-    for (const url of ['https://github.com/akifejaz', 'https://linkedin.com/in/akifejaz', 'mailto:akifejaz40@gmail.com'])
-        assert.ok(intro.includes('href="' + url + '"'), url)
     assert.ok(intro.includes('Reach out'))
-    assert.ok(intro.includes('href="/about/">Read more about me</a>'))
+    const [bio, contacts] = intro.split('</p>')
+    assert.match(bio, /what he learns\.\s*(?:<!-- -->\s*)*<a [^>]*href="\/about\/"[^>]*>read more\s*<svg/)
+    assert.ok(!bio.includes('mailto:'))
+    assert.match(contacts, /class="bioLinks"/)
+    assert.match(contacts, /class="reachOut" href="mailto:akifejaz40@gmail.com"/)
+    assert.deepEqual([...contacts.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), [
+        'mailto:akifejaz40@gmail.com', 'https://linkedin.com/in/akifejaz', 'https://github.com/akifejaz',
+    ])
     assert.doesNotMatch(home, /board(-small)?\.svg|<picture|<canvas|<iframe|<img |Baud rate|Boot seL4|Selected patches/)
     for (const post of articles.slice(0, 6)) assert.ok(home.includes('href="' + post.href + '"'))
-    for (const anchor of ['threadx', 'atesor', 'crux', 'cloud'])
+    for (const anchor of ['threadx', 'atesor', 'schdoc', 'cloud'])
         assert.ok(home.includes('/projects/#' + anchor), anchor)
 })
 
 test('about covers current work, personal projects and upstream changes', async () => {
     const about = await render('/about/')
     for (const term of ['<h1>About me</h1>', 'src="/akif.jpg"', 'What I’m working on', 'Outside work', '10xEngineers',
-        'Eclipse ThreadX', 'Eclipse Atesor', 'device drivers', 'Crux', '28d21dfcea01'])
+        'Eclipse ThreadX', 'Eclipse Atesor', 'device drivers', 'Altium', 'riscv-spec', '28d21dfcea01'])
         assert.ok(about.includes(term), term)
     for (const patch of patches) {
         assert.ok(about.includes('href="' + patch.href + '"'), patch.title)
@@ -118,7 +123,19 @@ test('Research lists each ResearchGate entry, and Talks has the OCX recording', 
 
 test('the assistant has sourced answers on static pages without a model or API key', async () => {
     const { findAnswer, suggestions, answerQuestion } = await import('../src/ask.js')
-    for (const path of Object.keys(pages)) assert.ok((await render(path)).includes('aria-label="Ask about Akif"'))
+    for (const path of Object.keys(pages)) {
+        const html = await render(path)
+        assert.ok(html.includes('aria-label="Ask about Akif"'))
+        assert.match(html, /aria-controls="ask-panel"/)
+        assert.match(html, /<aside id="ask-panel" class="chat" hidden/)
+        assert.doesNotMatch(html.match(/<header[\s\S]*?<\/header>/)?.[0], /askButton|ask-panel/)
+    }
+    const outside = findAnswer('What does he build outside work?')
+    assert.equal(outside.topic, 'personal')
+    for (const id of ['spec', 'schdoc']) {
+        assert.ok(outside.links.some(([, href]) => href === '/projects/#' + id))
+        assert.ok((await render('/about/')).includes('/projects/#' + id))
+    }
     for (const question of suggestions) assert.notEqual(findAnswer(question).topic, 'unknown')
     assert.deepEqual(findAnswer(suggestions[0]).links.map((entry) => entry[0]), currentWork.map((p) => p.title))
     assert.ok(findAnswer('Where is his OCX recording?').links.some(([, href]) => href === ocxVideo))

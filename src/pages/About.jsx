@@ -63,11 +63,16 @@ export function About() {
             <section className="prose">
                 <h2>Outside work</h2>
                 <p>
-                    I like writing small programs to solve problems for myself. With{' '}
-                    <a href="/projects/#crux">Crux</a>, I can take the most replayed parts of a video
-                    and cut them into short clips on my own machine. I’ve also written a{' '}
-                    <a href={source}>solver for the 15 puzzle</a>. If you’d rather do the sliding yourself,{' '}
-                    <a href="/play/">you can play it here</a>.
+                    Which pins are connected to this signal? I wanted to answer that question in Python,
+                    even when the wiring spans several sheets. I reverse-engineered Altium’s <code>.SchDoc</code>{' '}
+                    format and wrote a <a href="/projects/#schdoc">schematic parser</a> that traces those
+                    connections and exports them as JSON.
+                </p>
+                <p>
+                    Is <code>mstatus.SD</code> writable on RV64? When I ask a language model a question like
+                    that, I want to know where to check its answer. I built{' '}
+                    <a href="/projects/#spec">riscv-spec</a> so Claude can point me to the exact section of the
+                    RISC-V manual or the register definition in the RISC-V Unified Database.
                 </p>
             </section>
             <section className="prose" id="experience">

@@ -284,9 +284,9 @@ export const projects = [
     ],
     [
         'schdoc',
-        'Schematic parser',
+        'Altium schematic parser',
         'Electronics',
-        'A small Python tool for turning the components and connections in Altium schematic files into JSON. It works across multiple sheets.',
+        'I reverse-engineered Altium’s .SchDoc format and wrote a Python parser. It groups connected wires, resolves pin positions, and exports components and named nets from multiple sheets as JSON.',
         mine + 'schdoc-parser',
         'Source',
     ],
@@ -333,7 +333,7 @@ function selectProjects(ids) {
 }
 
 export const currentWork = selectProjects(['threadx', 'atesor', 'cloud'])
-export const featuredPersonal = selectProjects(['spec', 'qemu', 'verify', 'crux'])
+export const featuredPersonal = selectProjects(['spec', 'schdoc', 'qemu', 'verify'])
 const contributions = selectProjects(['sel4', 'linux', 'spike'])
 export const personalProjects = [
     ...featuredPersonal,

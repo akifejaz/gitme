@@ -3,6 +3,7 @@ import { articles, projects, currentWork, featuredPersonal, ocxVideo, patches, l
 
 export const suggestions = [
     'What is Akif working on now?',
+    'What does he build outside work?',
     'Where can I watch his OCX talk?',
     'What has he published?',
     'Which open-source projects has he contributed to?',
@@ -22,6 +23,7 @@ const projectFacts = {
     linux: 'Akif removed a redundant timestamp update in the Linux Cadence QSPI driver. The runtime power management code already handled it.',
     spike: 'Akif fixed sign extension for single-precision results in Spike on RV64 and contributed other instruction fixes to the simulator.',
     spec: 'Akif built riscv-spec to check RISC-V answers against the ratified manuals and the Unified Database, with citations down to the relevant section.',
+    schdoc: 'Akif reverse-engineered the Altium .SchDoc format and wrote a Python parser. It maps pins to nets across multiple schematic sheets and exports the connections as JSON.',
     puzzle: 'Akif wrote a solver for the 15 puzzle. He also made a playable version for this site.',
     studio: 'Akif added a product directory to CognitionSync’s site. Its products have a separate uptime monitor.',
     conv: 'Akif implemented a 3 × 3 convolution on a 64 × 64 input using SystemVerilog. He used Python to prepare the test data.',
@@ -43,7 +45,7 @@ const topicWords = {
     puzzle: /\bpuzzles?\b|sliding tiles/,
     crux: /\bcrux\b|video clip/,
     conv: /fpga|convolution/,
-    schdoc: /schdoc|schematic|altium/,
+    schdoc: /schdoc|schematic|altium|pin connections/,
     uplit: /upcraft|uplit/,
 }
 const answer = (text, links = [], topic = '') => ({ text, links, topic })
@@ -97,7 +99,7 @@ export function findAnswer(question, previous = '') {
     }
     if (/certif|credentials/.test(q)) return answer('His Linux Foundation credentials cover RISC-V, Linux kernel development, RT-Thread and software porting.', credentials.map(([name, , href]) => [name, href]))
     if (/side project|personal project|outside work|spare time|for fun/.test(q)) {
-        return answer('His personal projects include RISC-V reference tools, an Ubuntu test environment, hardware verification scripts, and a C++ video clipper.', [...featuredPersonal.map(projectLink), ['All side projects', '/projects/#experiments']], 'personal')
+        return answer('Akif reverse-engineered Altium’s schematic format to trace pin connections. His riscv-spec tool points readers to the RISC-V manual section behind an answer. Other projects include a RISC-V Ubuntu environment in QEMU and hardware testbenches.', [...featuredPersonal.map(projectLink), ['All side projects', '/projects/#experiments']], 'personal')
     }
     if (id) return projectAnswer(id)
     if (/^(thanks|thank you|thanks akif)$/.test(q)) return answer('You’re welcome.', [], previous)

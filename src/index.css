@@ -53,9 +53,16 @@ p {
     margin: 0;
 }
 #root {
-    min-height: 100dvh;
+    display: flex;
+    align-items: flex-start;
+}
+.siteBody {
+    container: reading / inline-size;
     display: flex;
     flex-direction: column;
+    min-height: 100dvh;
+    flex: 1;
+    min-width: 0;
 }
 main {
     flex: 1;
@@ -155,7 +162,7 @@ footer div,
     letter-spacing: -.045em;
 }
 nav {
-    gap: clamp(16px, 2.3vw, 28px);
+    gap: clamp(16px, 2.3cqi, 28px);
     font-size: 15.5px;
     font-weight: 480;
 }
@@ -254,7 +261,7 @@ small,
 }
 footer {
     border-top: 1px solid var(--line);
-    padding: 29px 0 39px;
+    padding: 29px 0 78px;
     gap: 25px;
     color: var(--quiet);
     font-size: 14px;
@@ -546,7 +553,7 @@ body:has(dialog[open]) {
     padding: 15px;
 }
 
-@media (max-width: 780px) {
+@container reading (max-width: 780px) {
     nav {
         gap: 19px;
         font-size: 14px;
@@ -595,7 +602,7 @@ body:has(dialog[open]) {
         align-self: center;
     }
 }
-@media (max-width: 680px) {
+@container reading (max-width: 680px) {
     .tool {
         width: 40px;
         height: 42px;
@@ -640,7 +647,7 @@ body:has(dialog[open]) {
     }
     .aboutIntro h1 {
         margin-right: 74px;
-        font-size: clamp(35px, 8vw, 48px);
+        font-size: clamp(35px, 8cqi, 48px);
         text-wrap: initial;
     }
     .aboutIntro .intro {
@@ -695,7 +702,7 @@ body:has(dialog[open]) {
     border-top: 5px solid var(--subtle);
 }
 .homeIndex h2 {
-    font: 400 clamp(30px, 3vw, 38px)/1.17 var(--display);
+    font: 400 clamp(30px, 3cqi, 38px)/1.17 var(--display);
     letter-spacing: -.033em;
 }
 .biography p {
@@ -705,29 +712,68 @@ body:has(dialog[open]) {
     line-height: 1.49;
     letter-spacing: -.01em;
 }
-.bioLinks {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 10px 22px;
-    margin-top: 19px;
-    font-size: 16px;
-}
-.bioLinks .readMore {
-    font-weight: 500;
-    padding-right: 22px;
-    border-right: 1px solid var(--line);
-}
 .biography p a {
     font-weight: 470;
     white-space: nowrap;
 }
-@media (max-width: 575px) {
-    .bioLinks .readMore {
-        flex-basis: 100%;
-        padding: 0;
-        border: none;
-    }
+.bioEnd {
+    white-space: nowrap;
+}
+.biography .readMore {
+    margin-left: .14em;
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+}
+.readMore svg {
+    width: 1em;
+    height: 1em;
+    vertical-align: -.15em;
+    transition: transform .16s;
+}
+.readMore:is(:hover, :focus-visible) svg {
+    transform: translateX(3px);
+}
+.bioLinks, .bioLinks a {
+    display: flex;
+    align-items: center;
+}
+.bioLinks {
+    flex-wrap: wrap;
+    gap: 6px clamp(16px, 4cqi, 28px);
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 500;
+}
+.bioLinks a {
+    min-height: 40px;
+    gap: 7px;
+    white-space: nowrap;
+}
+.bioLinks svg {
+    width: 18px;
+    height: 18px;
+}
+.bioLinks .reachOut {
+    padding-inline: 14px;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+}
+.bioLinks .reachOut:is(:hover, :focus-visible, :active) {
+    color: var(--paper);
+    background-color: var(--accent);
+    text-decoration: none;
+}
+@container reading (max-width: 440px) {
+    .bioLinks { gap: 12px; font-size: 15px; margin-top: 16px; }
+    .bioLinks a { gap: 5px; }
+    .bioLinks svg { width: 16px; height: 16px; }
+    .bioLinks .reachOut { padding-inline: 10px; }
+}
+@container reading (max-width: 355px) {
+    .bioLinks { gap: 10px; font-size: 14px; }
+    .bioLinks .reachOut { padding-inline: 8px; }
+}
+@container reading (max-width: 575px) {
     #publications {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -841,7 +887,7 @@ p a:hover {
 .entries a:hover :is(code, .venue) {
     color: var(--accent);
 }
-@media (max-width: 780px) {
+@container reading (max-width: 780px) {
     .mast {
         padding: 29px 0 16px;
         gap: 14px;
@@ -862,7 +908,7 @@ p a:hover {
         font-size: 18px;
     }
 }
-@media (max-width: 680px) {
+@container reading (max-width: 680px) {
     .mast {
         padding: 19px 0 13px;
     }
@@ -966,7 +1012,7 @@ p a:hover {
 .venue {
     text-align: right;
 }
-@media (max-width: 680px) {
+@container reading (max-width: 680px) {
     .projectIndex li {
         grid-template-columns: 1fr;
     }
@@ -989,43 +1035,58 @@ p a:hover {
 }
 
 /* Ask about Akif */
+.askButton[hidden], .chat[hidden] {
+    display: none;
+}
 .askButton {
+    position: fixed;
+    z-index: 4;
+    right: clamp(14px, 2vw, 28px);
+    bottom: max(18px, env(safe-area-inset-bottom));
     display: inline-flex;
     align-items: center;
-    padding: 8px 10px;
-    gap: 7px;
-    white-space: nowrap;
-    color: var(--accent);
+    gap: 8px;
+    min-height: 43px;
+    padding: 0 16px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 22px;
+    box-shadow: 0 2px 8px #0002;
     font-size: 15px;
     font-weight: 500;
 }
-.askButton:hover, .chatStart button:hover, .clearChat:hover, .chatSources a:hover {
+.askButton:not(:disabled):hover {
+    background: var(--accent);
+    color: var(--paper);
+}
+.chatStart button:hover, .clearChat:hover, .chatSources a:hover {
     text-decoration: underline;
     text-underline-offset: .2em;
 }
 .chat {
-    width: min(94vw, 550px);
-    margin: auto;
-    max-height: 92dvh;
-    border-radius: 9px;
-    overflow: hidden;
-}
-.chatBody {
-    max-height: 91dvh;
+    position: sticky;
+    top: 0;
+    flex: none;
+    width: clamp(318px, 32vw, 414px);
+    height: 100dvh;
     display: flex;
     flex-direction: column;
+    background: var(--card);
+    border-left: 1px solid var(--line);
+    overflow: hidden;
 }
 .chatHeading, .chat form {
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 12px 17px 12px 23px;
+    gap: 9px;
+    flex: none;
+    padding: 14px 15px 14px 20px;
 }
 .chatHeading {
     border-bottom: 1px solid var(--line);
 }
 .chatHeading h2 {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 570;
     letter-spacing: -.025em;
     margin-right: auto;
@@ -1036,11 +1097,11 @@ p a:hover {
 }
 .chatLog {
     min-height: 0;
-    max-height: min(54dvh, 490px);
+    flex: 1;
     overflow-y: auto;
     overflow-wrap: anywhere;
     overscroll-behavior: contain;
-    padding: 20px 23px;
+    padding: 20px;
 }
 .chatLog p {
     font-size: 16px;
@@ -1097,29 +1158,26 @@ p a:hover {
 .chat button[type="submit"]:enabled {
     color: var(--accent);
 }
-.chatBody > small {
-    padding: 0 23px 14px;
+.chat > small {
+    padding: 0 20px max(14px, env(safe-area-inset-bottom));
     font: 13px/1.4 var(--display);
 }
-@media (max-width: 920px) {
+@media (max-width: 1080px) {
     .askLong { display: none; }
-    .mast { gap: 15px; }
-}
-@media (min-width: 681px) and (max-width: 765px) {
-    .askButton > span { display: none; }
-    .mast { gap: 8px; }
-    nav { gap: 14px; }
-}
-@media (max-width: 680px) {
-    .mast { gap: 4px; }
-    .askButton { padding: 9px 7px; }
-    .chatHeading, .chat form, .chatLog, .chatBody > small {
-        padding-inline: 15px;
-    }
-}
-@media (max-width: 355px) {
-    .askButton > span { display: none; }
-    .mast .tool { width: 35px; }
-    .chatHeading { gap: 5px; }
+    .chatHeading, .chat form, .chatLog, .chat > small { padding-inline: 15px; }
     .chatHeading h2 { font-size: 19px; }
+}
+@media (max-width: 639px) {
+    .chat {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        z-index: 5;
+        border: none;
+    }
+    body:has(.chat:not([hidden])) { overflow: hidden; }
+    #root:has(.chat:not([hidden])) .siteBody { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .readMore svg { transition: none; }
 }

@@ -1,4 +1,5 @@
 import React from 'react'
+import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react'
 import { person } from '../../userConfig.js'
 import { articles, currentWork, featuredPersonal, lead, committer } from '../library.js'
 
@@ -9,7 +10,7 @@ const descriptions = {
     spec: 'Checking RISC-V answers against the manuals, down to the section',
     qemu: 'Running RISC-V software in GitHub Actions without a physical board',
     verify: 'Generating test cases for convolution and matrix multiplication hardware',
-    crux: 'Cutting short clips from the most replayed parts of a video',
+    schdoc: 'Tracing pin connections across Altium schematic sheets',
 }
 
 function ProjectList({ items }) {
@@ -36,13 +37,16 @@ export default function HomePage() {
                     hardware. He’s currently a Senior Engineer at <a href="https://10xengineers.ai/">10xEngineers</a>.
                     At the Eclipse Foundation, he maintains the RISC-V ports of <a href={committer}>Eclipse ThreadX</a>{' '}
                     and is the project lead for <a href={lead}>Eclipse Atesor</a>. He loves contributing to
-                    open source and writing about what he learns.
+                    open source and writing about{' '}
+                    <span className="bioEnd">
+                        what he learns.{' '}
+                        <a className="readMore" href="/about/" aria-label="read more about Akif">read more <ArrowRight aria-hidden="true" /></a>
+                    </span>
                 </p>
                 <div className="bioLinks">
-                    <a className="readMore" href="/about/">Read more about me</a>
-                    <a href={person.github}>GitHub</a>
-                    <a href={person.linkedin}>LinkedIn</a>
-                    <a href={'mailto:' + person.email}>Reach out</a>
+                    <a className="reachOut" href={'mailto:' + person.email}><Mail aria-hidden="true" />Reach out</a>
+                    <a href={person.linkedin}><Linkedin aria-hidden="true" />LinkedIn</a>
+                    <a href={person.github}><Github aria-hidden="true" />GitHub</a>
                 </div>
             </section>
             <section id="blogs" aria-labelledby="writing-title">
