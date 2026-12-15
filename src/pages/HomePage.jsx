@@ -1,13 +1,29 @@
 import React from 'react'
-import { articles, projects } from '../library.js'
+import { person } from '../../userConfig.js'
+import { articles, currentWork, featuredPersonal, lead, committer } from '../library.js'
 
-const selected = [
-    ['threadx', 'A real-time operating system for embedded devices'],
-    ['atesor', 'Automating the work of porting Linux packages to RISC-V'],
-    ['cloud', 'Remote access to RISC-V hardware for developers'],
-    ['crux', 'A local video clipper written in C++'],
-    ['puzzle', 'A sliding puzzle, its solver, and a version you can play'],
-]
+const descriptions = {
+    threadx: 'Maintaining the RV32 and RV64 ports and their regression tests',
+    atesor: 'Leading an effort to automate Linux package porting to RISC-V',
+    cloud: 'Giving developers remote access to RISC-V hardware for builds and tests',
+    spec: 'Checking RISC-V answers against the manuals, down to the section',
+    qemu: 'Running RISC-V software in GitHub Actions without a physical board',
+    verify: 'Generating test cases for convolution and matrix multiplication hardware',
+    crux: 'Cutting short clips from the most replayed parts of a video',
+}
+
+function ProjectList({ items }) {
+    return (
+        <ul className="projectIndex">
+            {items.map(({ id, title }) => (
+                <li key={id}>
+                    <a href={'/projects/#' + id}>{title}</a>
+                    <span>{descriptions[id]}</span>
+                </li>
+            ))}
+        </ul>
+    )
+}
 
 export default function HomePage() {
     return (
@@ -17,10 +33,17 @@ export default function HomePage() {
                 <p>
                     Akif Ejaz is a systems and firmware engineer in Lahore, Pakistan. He’s interested in
                     computer architecture, operating systems, and what it takes to run AI models on everyday
-                    hardware. He wants to make systems programming easier to learn by sharing explanations
-                    and experiments that people can try on their own computers.
+                    hardware. He’s currently a Senior Engineer at <a href="https://10xengineers.ai/">10xEngineers</a>.
+                    At the Eclipse Foundation, he maintains the RISC-V ports of <a href={committer}>Eclipse ThreadX</a>{' '}
+                    and is the project lead for <a href={lead}>Eclipse Atesor</a>. He loves contributing to
+                    open source and writing about what he learns.
                 </p>
-                <a className="readMore" href="/about/">Read more about me</a>
+                <div className="bioLinks">
+                    <a className="readMore" href="/about/">Read more about me</a>
+                    <a href={person.github}>GitHub</a>
+                    <a href={person.linkedin}>LinkedIn</a>
+                    <a href={'mailto:' + person.email}>Reach out</a>
+                </div>
             </section>
             <section id="blogs" aria-labelledby="writing-title">
                 <div className="indexHeading">
@@ -41,19 +64,16 @@ export default function HomePage() {
             </section>
             <section id="projects" aria-labelledby="projects-title">
                 <div className="indexHeading">
-                    <h2 id="projects-title">projects</h2>
-                    <a href="/projects/">All projects</a>
+                    <h2 id="projects-title">currently working on</h2>
                 </div>
-                <ul className="projectIndex">
-                    {selected.map(([id, description]) => (
-                        <li key={id}>
-                            <a href={id === 'puzzle' ? '/play/' : '/projects/#' + id}>
-                                {projects.find((project) => project.id === id).title}
-                            </a>
-                            <span>{description}</span>
-                        </li>
-                    ))}
-                </ul>
+                <ProjectList items={currentWork} />
+            </section>
+            <section id="personal" aria-labelledby="personal-title">
+                <div className="indexHeading">
+                    <h2 id="personal-title">personal projects</h2>
+                    <a href="/projects/#experiments">All side projects</a>
+                </div>
+                <ProjectList items={featuredPersonal} />
             </section>
         </div>
     )

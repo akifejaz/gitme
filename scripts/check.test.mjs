@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { access, readFile } from 'node:fs/promises'
-import { pages, articles, projects, patches, routeFor } from '../src/library.js'
+import { pages, articles, projects, patches, routeFor, currentWork, projectGroups, ocxVideo } from '../src/library.js'
 import { neighbors, opening, solved, swap, shuffle } from '../src/puzzle.js'
 
 const render = (path) => readFile('dist' + path + 'index.html', 'utf8')
@@ -19,7 +19,7 @@ for (const path of [...Object.keys(pages), '/home/', '/gitme/']) {
                 continue
             }
             const dest = await render(pathname)
-            if (hash && !['#all', '#research', '#talks', '#notes', '#essays', '#benchmarks'].includes(hash)) {
+            if (hash && !['#all', '#research', '#talks', '#notes', '#articles', '#benchmarks'].includes(hash)) {
                 assert.ok(dest.includes('id="' + hash.slice(1) + '"'), href + ' not found')
             }
         }
@@ -66,9 +66,12 @@ test('home gives a short bio with a direct path to the longer personal page', as
     assert.match(intro, /<h2[^>]*>bio<\/h2>/)
     assert.equal(intro.match(/<p>/g)?.length, 1)
     for (const term of ['Akif Ejaz', 'systems and firmware engineer', 'Lahore', 'computer architecture',
-        'operating systems', 'AI models', 'systems programming'])
+        'operating systems', 'AI models', 'Senior Engineer', '10xEngineers', 'Eclipse ThreadX', 'Eclipse Atesor', 'project lead'])
         assert.ok(intro.includes(term), term)
-    assert.doesNotMatch(intro, /10xEngineers|Cloud-V|ThreadX|Atesor/)
+    assert.doesNotMatch(intro, /make systems programming easier to learn/)
+    for (const url of ['https://github.com/akifejaz', 'https://linkedin.com/in/akifejaz', 'mailto:akifejaz40@gmail.com'])
+        assert.ok(intro.includes('href="' + url + '"'), url)
+    assert.ok(intro.includes('Reach out'))
     assert.ok(intro.includes('href="/about/">Read more about me</a>'))
     assert.doesNotMatch(home, /board(-small)?\.svg|<picture|<canvas|<iframe|<img |Baud rate|Boot seL4|Selected patches/)
     for (const post of articles.slice(0, 6)) assert.ok(home.includes('href="' + post.href + '"'))
@@ -87,4 +90,44 @@ test('about covers current work, personal projects and upstream changes', async 
     }
     assert.ok(about.includes('https://github.com/seL4/seL4/pull/1535'))
     assert.ok(about.includes('https://github.com/eclipse-threadx/threadx/pull/717'))
+})
+
+test('only the three current projects appear together, and every project has one home', async () => {
+    const home = await render('/')
+    const current = home.match(/<section id="projects"[\s\S]*?<\/section>/)?.[0]
+    assert.deepEqual(currentWork.map((p) => p.id), ['threadx', 'atesor', 'cloud'])
+    assert.deepEqual([...current.matchAll(/href="\/projects\/#([^"]+)"/g)].map((m) => m[1]), ['threadx', 'atesor', 'cloud'])
+    const items = projectGroups.flatMap(([, , group]) => group.map((item) => item.id))
+    assert.deepEqual(items.sort(), projects.map((item) => item.id).sort())
+    assert.ok(home.includes('href="/projects/#experiments"'))
+    assert.ok(home.includes('href="/projects/#qemu"'))
+})
+
+test('Research lists each ResearchGate entry, and Talks has the OCX recording', async () => {
+    const papers = articles.filter((a) => a.category === 'Research')
+    const ids = papers.map(({ href }) => href.match(/researchgate\.net\/publication\/(\d+)/)?.[1])
+    assert.deepEqual(ids, ['408474392', '408460757', '392136748', '408460440', '397138073'])
+    const archive = await render('/writing/')
+    assert.match(archive, /href="#articles"/)
+    assert.doesNotMatch(archive, /href="#essays"/)
+    assert.ok(articles.some((a) => a.category === 'Talks' && a.href === ocxVideo))
+    for (const path of ['/', '/writing/', '/about/']) assert.ok((await render(path)).includes(ocxVideo))
+    assert.match(archive, /Watch on YouTube/)
+    assert.ok((await readFile('dist/feed.xml', 'utf8')).includes(ocxVideo))
+})
+
+test('the assistant has sourced answers on static pages without a model or API key', async () => {
+    const { findAnswer, suggestions, answerQuestion } = await import('../src/ask.js')
+    for (const path of Object.keys(pages)) assert.ok((await render(path)).includes('aria-label="Ask about Akif"'))
+    for (const question of suggestions) assert.notEqual(findAnswer(question).topic, 'unknown')
+    assert.deepEqual(findAnswer(suggestions[0]).links.map((entry) => entry[0]), currentWork.map((p) => p.title))
+    assert.ok(findAnswer('Where is his OCX recording?').links.some(([, href]) => href === ocxVideo))
+    assert.equal(findAnswer('What has Akif published?').links.length, 5)
+    assert.ok(findAnswer('Where did he study?').text.includes('2023'))
+    assert.match(findAnswer('What are his main skills?').text, /C\+\+/)
+    assert.match(findAnswer('How can I contact Akif?').text, /@gmail.com/)
+    assert.equal(findAnswer('What is the weather on Mars?').topic, 'unknown')
+    const reply = await answerQuestion('Tell me more about it', [{ topic: 'atesor' }], new AbortController().signal)
+    assert.match(reply.text, /Atesor/)
+    assert.ok(reply.links.some(([, href]) => href === 'https://eclipse.dev/atesor/'))
 })

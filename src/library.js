@@ -12,21 +12,24 @@ export const kernel = git + 'torvalds/linux/commit/28d21dfcea0121afec04451733a6c
 export const suite = git + 'eclipse-threadx/threadx/pull/717'
 export const source = mine + '15_puzzle'
 
+export const ocxVideo = 'https://www.youtube.com/watch?v=ZV9wHRVASLM'
+export const ocxSchedule = 'https://ocxconf.org/webinar-week/'
+
 export const articles = [
     [
         'Nov 2026',
-        'ThreadX on RISC-V',
+        'Beyond the Basics: Elevating Eclipse ThreadX to a First-Class RTOS for RISC-V',
         'OCX Webinar Week',
-        'https://www.eclipse.org/lists/oniro-dev/msg00314.html',
+        ocxVideo,
         'Talks',
-        'Eclipse Foundation webinar programme, 4 November.',
+        'My 4 November webinar on sharing one ThreadX codebase across RV32 and RV64, moving from QEMU to hardware, and testing on real boards.',
     ],
     [
         'Sep 2026',
         'Why is your LLM confidently wrong about RISC-V?',
         'Medium',
         links.specArticle,
-        'Essays',
+        'Articles',
         'When an answer sounds right, ask for the chapter and the exact version of the spec.',
     ],
     [
@@ -42,7 +45,7 @@ export const articles = [
         'Porting seL4 to the Banana Pi BPI-F3',
         'Medium',
         links.boardArticle,
-        'Essays',
+        'Articles',
         'Four pull requests, a serial cable and two parts of the same manual that disagree.',
     ],
     [
@@ -50,7 +53,7 @@ export const articles = [
         'Beyond the basics of ThreadX on RISC-V',
         'Eclipse Foundation',
         links.threadArticle,
-        'Essays',
+        'Articles',
         'What it took to rework the RISC-V ports. Written with Frédéric Desbiens.',
     ],
     [
@@ -72,13 +75,29 @@ export const articles = [
         links.atesorPaper,
     ],
     [
+        'Apr 2026',
+        'Beyond the Basics: Elevating Eclipse ThreadX to a First-Class RTOS for RISC-V',
+        'RISC-V Summit Europe · Conference paper',
+        links.threadPaper,
+        'Research',
+        'How the RV32 and RV64 ports handle interrupts, context switches, and timers.',
+    ],
+    [
+        'Mar 2026',
+        'ATESOR: A Multi-Stage LLM-based Framework for Autonomous RISC-V Software Porting',
+        'RISC-V Summit Europe · Conference paper',
+        links.atesorPaper,
+        'Research',
+        'With Bilal Zafar. A framework for building and testing software packages on RISC-V.',
+    ],
+    [
         'Nov 2025',
         'Benchmarking the Milk-V Megrez',
         'Cloud-V',
         cloud + 'benchmarking-milk-v-megrez-28',
         'Benchmarks',
     ],
-    ['Aug 2025', 'Why are there so many Linux distributions?', 'Medium', links.distros, 'Essays'],
+    ['Aug 2025', 'Why are there so many Linux distributions?', 'Medium', links.distros, 'Articles'],
     [
         'Aug 2025',
         'RISC-V boards compared with SPEC CPU 2017',
@@ -114,26 +133,26 @@ export const articles = [
         cloud + 'benchmarking-riscv-sbcs-with-geekbench-6-singlemulti-core-33',
         'Benchmarks',
     ],
-    ['Aug 2025', 'Three ways to run GPT-OSS-20B locally', 'Medium', links.localModel, 'Essays'],
-    ['Aug 2025', 'The geometry behind machine learning', 'Medium', links.geometry, 'Essays'],
+    ['Aug 2025', 'Three ways to run GPT-OSS-20B locally', 'Medium', links.localModel, 'Articles'],
+    ['Aug 2025', 'The geometry behind machine learning', 'Medium', links.geometry, 'Articles'],
     [
         'May 2025',
-        'Detecting network faults in IoT traffic with machine learning',
+        'An Efficient Machine Learning and Deep Learning Based Deep Packet Security Framework for Detection of Computing Network Faults in the IoTs',
         'Spectrum of Emerging Sciences',
         links.journal,
         'Research',
-        'Journal article with Nasir Ayub and Bilal Hassan.',
+        'A study of machine learning methods for detecting network faults in IoT traffic.',
     ],
-    ['Aug 2023', 'Ten ways to get more out of ChatGPT', 'Medium', links.chatTips, 'Essays'],
+    ['Aug 2023', 'Ten ways to get more out of ChatGPT', 'Medium', links.chatTips, 'Articles'],
     [
         'Apr 2023',
-        'AI accelerator design for RISC-V',
-        'ITU Lahore',
+        'AI Accelerator Design for RISC-V',
+        'ITU Lahore · Thesis',
         links.thesis,
         'Research',
         'Final-year project with Muhammad Mobeen Faryad and Muhammad Muzamil.',
     ],
-    ['Nov 2022', 'IoT security in the supply chain', 'ResearchGate', links.supplyChain, 'Research'],
+    ['Nov 2022', 'IoT Security in Supply Chain', 'ResearchGate', links.supplyChain, 'Research'],
 ].map(([date, title, channel, href, category, summary, paper]) => ({
     date,
     title,
@@ -214,6 +233,38 @@ export const projects = [
         'Why I made it',
     ],
     [
+        'qemu',
+        'RISC-V Ubuntu in QEMU',
+        'Emulation & CI',
+        'I packaged an Ubuntu RISC-V virtual machine in Docker so a GitHub Actions job can run and test RISC-V software without a physical board.',
+        mine + 'riscv-ubuntu',
+        'Source',
+    ],
+    [
+        'verify',
+        'Hardware testbenches',
+        'Hardware verification',
+        'Python testbenches for convolution and matrix multiplication units. The scripts generate inputs and expected outputs to check the hardware results.',
+        mine + 'HwVerification',
+        'Source',
+    ],
+    [
+        'cpu',
+        '16-bit RISC processor',
+        'Verilog',
+        'A processor design exercise from Verilog Week at ITU. The design has eight registers, a 16-bit program counter and a small instruction set.',
+        mine + 'riscV-processor',
+        'Source',
+    ],
+    [
+        'assembler',
+        'MIPS assembler',
+        'Assembly',
+        'An early Python project that translates a subset of MIPS assembly into binary and hexadecimal instructions for instruction memory.',
+        mine + 'mimps_asmbler',
+        'Source',
+    ],
+    [
         'crux',
         'Crux',
         'Video tools',
@@ -276,6 +327,24 @@ export const projects = [
     extraLabel,
 }))
 
+// Keep the homepage, directory and assistant in sync by referring to stable project IDs.
+function selectProjects(ids) {
+    return ids.map((id) => projects.find((item) => item.id === id))
+}
+
+export const currentWork = selectProjects(['threadx', 'atesor', 'cloud'])
+export const featuredPersonal = selectProjects(['spec', 'qemu', 'verify', 'crux'])
+const contributions = selectProjects(['sel4', 'linux', 'spike'])
+export const personalProjects = [
+    ...featuredPersonal,
+    ...projects.filter((item) => ![...currentWork, ...contributions, ...featuredPersonal].includes(item)),
+]
+export const projectGroups = [
+    ['systems', 'Currently working on', currentWork],
+    ['experiments', 'Personal & side projects', personalProjects],
+    ['upstream', 'Upstream contributions', contributions],
+]
+
 // The selection is editorial. Reuse the canonical upstream URLs from the project directory.
 const projectLink = (id) => projects.find((project) => project.id === id).href
 
@@ -295,15 +364,15 @@ export const patches = [
 export const pages = {
     '/': [
         'Akif Ejaz',
-        'Akif Ejaz writes about computer architecture, operating systems, and AI. He shares code and experiments to help people learn systems programming.',
+        'Akif Ejaz is a Senior Engineer at 10xEngineers. He maintains the RISC-V ports of Eclipse ThreadX, leads Eclipse Atesor, and writes about systems and AI.',
     ],
     '/writing/': [
         'Writing & talks',
-        'My essays, board benchmarks, research papers and talks on RISC-V, Linux, real-time systems and AI.',
+        'My articles, board benchmarks, research papers and talks on RISC-V, Linux, real-time systems and AI.',
     ],
     '/projects/': [
         'Projects',
-        'From Eclipse Atesor, ThreadX, seL4 and Cloud-V to video tools, schematics and sliding puzzles.',
+        'Current work on ThreadX, Atesor and Cloud-V, plus personal projects and upstream contributions.',
     ],
     '/about/': [
         'About me',

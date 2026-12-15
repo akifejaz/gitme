@@ -1,7 +1,7 @@
 import React from 'react'
 import { ArrowUpRight, CalendarDays } from 'lucide-react'
 import { person, credentials, boardArticle, thesis, threadArticle } from '../../userConfig.js'
-import { lead, committer, sel4, suite, source, patches } from '../library.js'
+import { lead, committer, sel4, suite, source, patches, ocxVideo } from '../library.js'
 import Puzzle from '../components/Puzzle.jsx'
 
 export function About() {
@@ -56,8 +56,8 @@ export function About() {
                     In June 2026, Frédéric Desbiens and I presented our ThreadX work at the{' '}
                     <a href="https://cfp.riscv-europe.org/eu-summit-2026/talk/RGDVRL/">RISC-V Summit Europe</a>{' '}
                     in Bologna. We also <a href={threadArticle}>wrote about the changes</a> for the Eclipse
-                    Foundation. My <a href="/writing/">writing archive</a> includes talks, papers, and
-                    experiments with Linux and AI.
+                    Foundation. In November I gave an <a href={ocxVideo}>OCX webinar on ThreadX for RISC-V</a>.
+                    The <a href="/writing/">archive</a> includes my other talks, papers, and articles.
                 </p>
             </section>
             <section className="prose">

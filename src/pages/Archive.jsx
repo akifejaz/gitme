@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { ArrowUpRight, ArrowRight } from 'lucide-react'
-import { articles, projects } from '../library.js'
+import { articles, projectGroups, ocxVideo, ocxSchedule } from '../library.js'
+import { person } from '../../userConfig.js'
 
 function Out({ href, children }) {
     return (
@@ -13,10 +14,11 @@ function Out({ href, children }) {
 
 export function Writing() {
     const [filter, setFilter] = useState('All')
-    const choices = ['All', 'Essays', 'Notes', 'Talks', 'Benchmarks', 'Research']
+    const choices = ['All', 'Articles', 'Notes', 'Talks', 'Benchmarks', 'Research']
     useEffect(() => {
         function sync() {
-            const selected = choices.find((c) => c.toLowerCase() === window.location.hash.slice(1))
+            const hash = window.location.hash.slice(1).toLowerCase()
+            const selected = choices.find((c) => c.toLowerCase() === (hash === 'essays' ? 'articles' : hash))
             setFilter(selected || 'All')
         }
         sync()
@@ -47,6 +49,11 @@ export function Writing() {
                     </a>
                 ))}
             </div>
+            {filter === 'Research' && (
+                <div className="researchSource">
+                    <Out href={person.research}>ResearchGate profile</Out>
+                </div>
+            )}
             <div aria-live="polite" className="archive">
                 {visible.map((item) => (
                     <article key={item.href}>
@@ -59,7 +66,14 @@ export function Writing() {
                             </h2>
                             {item.summary && <p>{item.summary}</p>}
                             <div className="byline">
-                                {item.channel}
+                                <span>{item.channel}</span>
+                                {item.href === ocxVideo && (
+                                    <>
+                                        <Out href={item.href}>Watch on YouTube</Out>
+                                        <Out href={ocxSchedule}>Programme</Out>
+                                    </>
+                                )}
+                                {item.category === 'Research' && <Out href={item.href}>ResearchGate</Out>}
                                 {item.paper && <Out href={item.paper}>Read paper</Out>}
                             </div>
                         </div>
@@ -76,20 +90,15 @@ export function Projects() {
                 <div>
                     <h1>Projects</h1>
                     <p className="intro">
-                        I work on RISC-V at 10xEngineers. My side projects range from clipping video to
-                        reading circuit diagrams.
+                        My current work, things I build on my own, and selected contributions to other projects.
                     </p>
                 </div>
             </div>
             <div className="projectNav">
-                <a href="#systems">Systems</a>
-                <a href="#experiments">Side projects</a>
-                <Out href="/profile/">Contributions</Out>
+                {projectGroups.map(([id, title]) => <a key={id} href={'#' + id}>{title}</a>)}
+                <Out href="/profile/">All contributions</Out>
             </div>
-            {[
-                ['systems', 'Systems & open source', projects.slice(0, 7)],
-                ['experiments', 'Side projects', projects.slice(7)],
-            ].map(([id, title, items]) => (
+            {projectGroups.map(([id, title, items]) => (
                 <section id={id} className="projectSection" key={id}>
                     <h2>{title}</h2>
                     {items.map((item) => (

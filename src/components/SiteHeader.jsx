@@ -3,6 +3,8 @@ import { ArrowUpRight, Moon, Search, Sun, X, Menu, ArrowRight } from 'lucide-rea
 import { articles, projects, pages, patches } from '../library.js'
 import { person } from '../../userConfig.js'
 
+import GitMeChat from './GitMeChat.jsx'
+
 const links = [
     ['/writing/', 'Writing'],
     ['/projects/', 'Projects'],
@@ -29,6 +31,7 @@ function Finder() {
     }
     useEffect(() => {
         const key = (e) => {
+            if (document.querySelector('dialog.chat[open]')) return
             if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
                 e.preventDefault()
                 if (ref.current.open) ref.current.close()
@@ -128,6 +131,7 @@ export default function SiteHeader({ route }) {
                 ))}
             </nav>
             <div className="tools">
+                <GitMeChat />
                 <Finder />
                 <button
                     className="tool"
