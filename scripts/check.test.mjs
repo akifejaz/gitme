@@ -58,3 +58,18 @@ test('shuffled boards are valid, unsolved, and reachable', () => {
         assert.equal((inversions + 4 - Math.floor(b.indexOf(0) / 4)) % 2, 1)
     }
 })
+
+test('the homepage ships a portrait and writing sketches for both themes', async () => {
+    const html = await render('/')
+    const styleUrl = html.match(/href="(\/assets\/[^"]+\.css)"/)?.[1]
+    assert.ok(styleUrl, 'homepage stylesheet missing')
+    const css = await readFile('dist' + styleUrl, 'utf8')
+    for (const base of ['akif-at-work', 'sketches']) {
+        for (const suffix of ['', '-dark']) {
+            const path = '/' + base + suffix + '.webp'
+            assert.ok((html + css).includes(path), 'no reference to ' + path)
+            const image = await readFile('dist' + path)
+            assert.equal(image.toString('ascii', 8, 12), 'WEBP', path)
+        }
+    }
+})

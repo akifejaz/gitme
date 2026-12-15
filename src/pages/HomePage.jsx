@@ -60,13 +60,10 @@ export default function HomePage() {
                         <Socials />
                     </div>
                 </div>
-                <img
+                <div
                     className="portrait"
-                    width="1448"
-                    height="1086"
-                    src="/akif-at-work.webp"
-                    fetchpriority="high"
-                    alt="Ink illustration of Akif examining a small computer at his desk, with the Lahore skyline behind him"
+                    role="img"
+                    aria-label="Ink illustration of Akif examining a small computer at his desk, with the Lahore skyline behind him"
                 />
             </section>
             <div className="columns">
