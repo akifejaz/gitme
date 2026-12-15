@@ -11,7 +11,7 @@ const links = [
 ]
 const index = [
     ...Object.entries(pages).map(([href, [title, summary]]) => ({ href, title, summary, category: 'Page' })),
-    { href: person.cv, title: 'Curriculum vitae', category: 'PDF', summary: 'CV résumé resume' },
+    { href: person.cv, title: 'Curriculum vitae (CV)', category: 'PDF', summary: 'résumé resume' },
     ...projects.map((item) => ({ ...item, href: '/projects/#' + item.id })),
     ...patches.map(({ project, ref, title, href }) => ({
         title, href, category: project + ' ' + ref, summary: 'Patch',
@@ -39,7 +39,8 @@ function Finder() {
         window.addEventListener('keydown', key)
         return () => window.removeEventListener('keydown', key)
     }, [])
-    const terms = q.trim().toLowerCase().split(/\s+/)
+    const query = q.trim().toLowerCase()
+    const terms = query.split(/\s+/)
     const results = index
         .filter((it) =>
             terms.every((t) =>
@@ -48,8 +49,8 @@ function Finder() {
         )
         .sort(
             (a, b) =>
-                Number(b.title.toLowerCase().includes(q.trim().toLowerCase())) -
-                Number(a.title.toLowerCase().includes(q.trim().toLowerCase())),
+                Number(b.title.toLowerCase().includes(query)) -
+                Number(a.title.toLowerCase().includes(query)),
         )
     return (
         <>
