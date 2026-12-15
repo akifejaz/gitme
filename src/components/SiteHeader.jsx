@@ -1,18 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Moon, Search, Sun, X, Menu, ArrowRight } from 'lucide-react'
-import { articles, projects, pages } from '../library.js'
+import { articles, projects, pages, patches } from '../library.js'
 import { person } from '../../userConfig.js'
 
 const links = [
-    ['/', 'Home'],
     ['/writing/', 'Writing'],
     ['/projects/', 'Projects'],
+    ['/profile/', 'Contributions'],
     ['/about/', 'About'],
 ]
 const index = [
     ...Object.entries(pages).map(([href, [title, summary]]) => ({ href, title, summary, category: 'Page' })),
     { href: person.cv, title: 'Curriculum vitae', category: 'PDF', summary: 'CV résumé resume' },
     ...projects.map((item) => ({ ...item, href: '/projects/#' + item.id })),
+    ...patches.map(({ project, ref, title, href }) => ({
+        title, href, category: project + ' ' + ref, summary: 'Patch',
+    })),
     ...articles,
 ]
 function Finder() {
@@ -112,12 +115,11 @@ export default function SiteHeader({ route }) {
                 if (e.key === 'Escape') setExpanded(false)
             }}
         >
-            <a className="brand" href="/" aria-label="Akif Ejaz home">
-                <span>
-                    <img src="/akif-portrait.webp" alt="" width="1040" height="1040" />
-                </span>{' '}
-                Akif Ejaz
-            </a>
+            {route === '/' ? (
+                <h1 className="brand"><a href="/">{person.name}</a></h1>
+            ) : (
+                <a className="brand" href="/" aria-label="Akif Ejaz home">{person.name}</a>
+            )}
             <nav aria-label="Main" id="nav" className={expanded ? 'expanded' : ''}>
                 {links.map(([url, name]) => (
                     <a key={url} href={url} aria-current={route === url ? 'page' : undefined}>

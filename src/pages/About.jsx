@@ -1,7 +1,7 @@
 import React from 'react'
-import { ArrowUpRight, Download, CalendarDays } from 'lucide-react'
-import { person, credentials, boardArticle, thesis } from '../../userConfig.js'
-import { lead, committer, sel4, kernel, suite, source } from '../library.js'
+import { ArrowUpRight, CalendarDays } from 'lucide-react'
+import { person, credentials, boardArticle, thesis, threadArticle } from '../../userConfig.js'
+import { lead, committer, sel4, suite, source, patches } from '../library.js'
 import Puzzle from '../components/Puzzle.jsx'
 
 export function About() {
@@ -11,83 +11,100 @@ export function About() {
                 <div>
                     <h1>About me</h1>
                     <p className="intro">
-                        I’m Akif Ejaz, a systems and firmware engineer based in Lahore, Pakistan.
+                        I’m Akif. I live in Lahore, Pakistan, and work as a senior systems and firmware
+                        engineer at <a href="https://10xengineers.ai/">10xEngineers</a>.
                     </p>
+                    <div className="links">
+                        <a href={'mailto:' + person.email}>{person.email}</a>
+                        <a href={person.github}>GitHub</a>
+                        <a href={person.linkedin}>LinkedIn</a>
+                        <a href={person.cv}>CV</a>
+                    </div>
                 </div>
                 <img src="/akif.jpg" width="323" height="323" alt="Akif Ejaz" />
             </div>
-            <div className="prose">
+            <section className="prose">
+                <h2>What I’m working on</h2>
                 <p>
-                    Here’s what the end of a port looks like. This line came over a serial cable from a Banana
-                    Pi on my desk.
-                </p>
-                <blockquote>
-                    <code>Test suite passed. 122 tests passed. 42 tests disabled.</code>
-                </blockquote>
-                <p>
-                    Getting there meant sorting out the boot image, writing drivers, and figuring out which of
-                    two conflicting descriptions in the chip manual to trust. I wrote up{' '}
-                    <a href={boardArticle}>the story of that port</a>.
+                    I spend a lot of time on a problem that sounds simple. If a program already works on
+                    one computer, what keeps it from running on another?
                 </p>
                 <p>
-                    I work at <a href="https://10xengineers.ai/">10xEngineers</a>, where I spend my time on
-                    RISC-V. I lead <a href={lead}>Eclipse Atesor</a>, a project that automates software
-                    porting, and I’m a <a href={committer}>committer on Eclipse ThreadX</a>. I also help
-                    maintain <a href={sel4}>seL4 support for the BPI-F3</a> with the team at 10xEngineers.
+                    I lead <a href={lead}>Eclipse Atesor</a>. We’re building a tool that takes a Linux
+                    package, tries to build and test it on RISC-V, and saves the steps that worked. Lately
+                    I’ve been working on <a href="https://github.com/eclipse-atesor/atesor/pull/32">reusing
+                    those steps</a> the next time we encounter a similar problem.
                 </p>
                 <p>
-                    I like leaving a trail the next person can follow. Sometimes that’s a{' '}
-                    <a href={suite}>regression test</a>. Sometimes it’s a{' '}
-                    <a href="https://github.com/akifejaz/riscv-benchmarks">script to reproduce a benchmark</a>
-                    . And sometimes it’s a <a href={kernel}>patch that deletes a line</a>.
+                    I’m also a committer on <a href={committer}>Eclipse ThreadX</a>, a real-time operating
+                    system for embedded devices. I maintain the RV32 and RV64 ports. We run the{' '}
+                    <a href={suite}>regression tests in QEMU</a>, and I’ve been working out how to{' '}
+                    <a href="https://www.eclipse.org/lists/threadx-dev/msg00096.html">run them on real boards</a>{' '}
+                    in the <a href="/projects/#cloud">Cloud-V lab</a>.
                 </p>
-            </div>
-            <section id="experience">
+            </section>
+            <section className="prose">
+                <h2>What I like writing about</h2>
+                <p>
+                    When I ported the <a href={sel4}>seL4 microkernel to the Banana Pi BPI-F3</a>, two parts
+                    of the chip manual disagreed. I had to work out which one matched the hardware before I
+                    could get the system running. That’s the part of a port I like to{' '}
+                    <a href={boardArticle}>write down</a>. The next person reading the manual will have
+                    the same question.
+                </p>
+                <p>
+                    In June 2026, Frédéric Desbiens and I presented our ThreadX work at the{' '}
+                    <a href="https://cfp.riscv-europe.org/eu-summit-2026/talk/RGDVRL/">RISC-V Summit Europe</a>{' '}
+                    in Bologna. We also <a href={threadArticle}>wrote about the changes</a> for the Eclipse
+                    Foundation. My <a href="/writing/">writing archive</a> includes talks, papers, and
+                    experiments with Linux and AI.
+                </p>
+            </section>
+            <section className="prose">
+                <h2>Outside work</h2>
+                <p>
+                    I like writing small programs to solve problems for myself. With{' '}
+                    <a href="/projects/#crux">Crux</a>, I can take the most replayed parts of a video
+                    and cut them into short clips on my own machine. I’ve also written a{' '}
+                    <a href={source}>solver for the 15 puzzle</a>. If you’d rather do the sliding yourself,{' '}
+                    <a href="/play/">you can play it here</a>.
+                </p>
+            </section>
+            <section className="prose" id="experience">
                 <h2>How I got here</h2>
-                <div className="era">
-                    <small>Mar 2025 to now</small>
-                    <div>
-                        <h3>10xEngineers</h3>
-                        <p>
-                            Senior Engineer. RISC-V ports, firmware and the Cloud-V lab, where other
-                            developers can test on real hardware.
-                        </p>
-                    </div>
+                <p id="education">
+                    I studied computer engineering at Information Technology University in Lahore.
+                    For our final-year project, my teammates and I designed an{' '}
+                    <a href={thesis}>AI accelerator for RISC-V</a>. I graduated in 2023.
+                </p>
+                <p>
+                    At Xcelerium, I worked on board support for Zephyr and FreeRTOS and led the effort
+                    to boot Linux 6.10 on the Hydra simulator and scalar core. I joined 10xEngineers
+                    in March 2025.
+                </p>
+            </section>
+            <section id="patches" aria-labelledby="patches-title">
+                <div className="indexHeading">
+                    <h2 id="patches-title">Selected patches</h2>
+                    <a href="/profile/">All contributions</a>
                 </div>
-                <div className="era">
-                    <small>Mar 2023 to Feb 2025</small>
-                    <div>
-                        <h3>Xcelerium</h3>
-                        <p>
-                            Software Engineer II. I worked on Zephyr and FreeRTOS board support and led the
-                            effort to boot Linux 6.10 on the Hydra simulator and scalar core.
-                        </p>
-                    </div>
-                </div>
-                <div className="era" id="education">
-                    <small>2019 to 2023</small>
-                    <div>
-                        <h3>Information Technology University, Lahore</h3>
-                        <p>
-                            BS in Computer Engineering, 3.76/4.00. My teammates and I worked on an{' '}
-                            <a href={thesis}>AI accelerator for RISC-V</a> for our final-year project.
-                        </p>
-                    </div>
-                </div>
-                <div className="links">
-                    <a className="textLink" href={person.cv}>
-                        <Download /> View CV (PDF)
-                    </a>
-                    <a className="textLink" href="/profile/">
-                        Contributions <ArrowUpRight />
-                    </a>
-                </div>
+                <ul className="entries">
+                    {patches.map(({ project, title, href, ref }) => (
+                        <li key={href}>
+                            <a href={href}>
+                                <span className="projectName">{project}</span>
+                                <span className="subject">{title}</span>
+                                <code>{ref}</code>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </section>
             <section id="skills">
                 <h2>Tools I use</h2>
                 <p>
-                    C, C++, RISC-V assembly and Python for most of the work. QEMU, JTAG and a serial console
-                    for figuring out what happened. SystemVerilog when I’m on the hardware side.
+                    I write firmware and device drivers in C, C++ and RISC-V assembly. I use Python for
+                    tests, QEMU and JTAG for debugging, and SystemVerilog for hardware design.
                 </p>
                 <details id="certifications">
                     <summary>Linux Foundation credentials</summary>
@@ -100,36 +117,23 @@ export function About() {
                     ))}
                 </details>
             </section>
-            <div className="links">
-                <a href={person.medium} className="textLink">
-                    Medium <ArrowUpRight />
-                </a>
-                <a href={person.research} className="textLink">
-                    ResearchGate <ArrowUpRight />
-                </a>
-                <a href="/feed.xml" className="textLink">
-                    RSS feed <ArrowUpRight />
-                </a>
-            </div>
             <section id="contact">
                 <h2>Say hello</h2>
                 <p>
-                    If you’re stuck on a board bring-up, send me the part of the boot log where things get
-                    interesting. I’m also open to collaborations.
+                    If you’re working on a port or trying to reproduce one of my results, I’d be glad
+                    to hear how it’s going.
                 </p>
                 <div className="links">
-                    <a href={'mailto:' + person.email} className="textLink">
-                        {person.email}
-                        <ArrowUpRight />
-                    </a>
-                    <a href={person.meetingLink} className="textLink">
-                        <CalendarDays /> Book a call
-                    </a>
+                    <a href={'mailto:' + person.email}>{person.email}</a>
+                    <a href={person.meetingLink}><CalendarDays /> Book a call</a>
+                    <a href={person.medium}>Medium</a>
+                    <a href={person.research}>ResearchGate</a>
                 </div>
             </section>
         </div>
     )
 }
+
 export function Play() {
     return (
         <section className="play inner">

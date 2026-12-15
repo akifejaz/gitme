@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { ArrowUpRight, ArrowRight } from 'lucide-react'
 import { articles, projects } from '../library.js'
-import { Spot } from './HomePage.jsx'
 
 function Out({ href, children }) {
     return (
@@ -35,7 +34,6 @@ export function Writing() {
                         Linux and AI.
                     </p>
                 </div>
-                <Spot index={0} />
             </div>
             <div className="filters" id="publications" aria-label="Filter the archive">
                 {choices.map((c) => (
@@ -82,7 +80,6 @@ export function Projects() {
                         reading circuit diagrams.
                     </p>
                 </div>
-                <Spot index={1} />
             </div>
             <div className="projectNav">
                 <a href="#systems">Systems</a>

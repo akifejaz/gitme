@@ -276,10 +276,26 @@ export const projects = [
     extraLabel,
 }))
 
+// The selection is editorial. Reuse the canonical upstream URLs from the project directory.
+const projectLink = (id) => projects.find((project) => project.id === id).href
+
+export const patches = [
+    ['seL4', 'Port the kernel to the Banana Pi BPI-F3', projectLink('sel4')],
+    ['seL4', 'Add serial and timer drivers for the BPI-F3', git + 'seL4/util_libs/pull/202'],
+    ['ThreadX', 'Run RV32 and RV64 regression tests in QEMU', suite],
+    ['ThreadX', 'Add the 32-bit RISC-V port', git + 'eclipse-threadx/threadx/pull/490'],
+    ['Spike', 'Fix sign extension of single-precision results on RV64', projectLink('spike')],
+    ['Linux', 'Drop a redundant PM timestamp update in Cadence QSPI', kernel],
+].map(([project, title, href]) => {
+    const id = href.split('/').pop()
+    const ref = href.includes('/commit/') ? id.slice(0, 12) : '#' + id
+    return { project, title, href, ref }
+})
+
 export const pages = {
     '/': [
         'Akif Ejaz',
-        'I write firmware and device drivers for RISC-V at 10xEngineers in Lahore. I lead Eclipse Atesor, contribute to ThreadX and ported seL4 to the Banana Pi BPI-F3.',
+        'Akif Ejaz is a systems and firmware engineer in Lahore, Pakistan. His writing and open-source projects cover embedded systems, RISC-V, Linux, and AI.',
     ],
     '/writing/': [
         'Writing & talks',
@@ -291,7 +307,7 @@ export const pages = {
     ],
     '/about/': [
         'About me',
-        'I’m Akif, a systems and firmware engineer based in Lahore, Pakistan. My path from computer engineering at ITU to RISC-V at 10xEngineers.',
+        'What I’m working on at 10xEngineers, what I write about, the things I build outside work, and how I got into systems engineering.',
     ],
     '/profile/': ['Contributions', 'My public pull requests and issues across open source projects.'],
     '/play/': [

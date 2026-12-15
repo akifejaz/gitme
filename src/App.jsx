@@ -32,7 +32,7 @@ export default function App({ route }) {
                     {person.email} <ArrowUpRight />
                 </a>
                 <div>
-                    <a href="/profile/">Contributions</a>
+                    <a href="/feed.xml">RSS</a>
                     <a href={person.cv}>CV</a>
                     <a href={person.github}>GitHub</a>
                     <a href={person.linkedin}>LinkedIn</a>

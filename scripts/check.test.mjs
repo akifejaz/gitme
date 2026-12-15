@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { access, readFile } from 'node:fs/promises'
-import { pages, articles, projects, routeFor } from '../src/library.js'
+import { pages, articles, projects, patches, routeFor } from '../src/library.js'
 import { neighbors, opening, solved, swap, shuffle } from '../src/puzzle.js'
 
 const render = (path) => readFile('dist' + path + 'index.html', 'utf8')
@@ -58,25 +58,31 @@ test('shuffled boards are valid, unsolved, and reachable', () => {
     }
 })
 
-test('the introduction connects the board demo to Akif’s engineering work', async () => {
-    const html = await render('/')
-    const intro = html.match(/<section[^>]+id="about"[^>]*>([\s\S]*?)<\/section>/)?.[1]
-    assert.ok(intro, 'missing introduction')
-    assert.ok(
-        /<h1[\s\S]*?operating systems[\s\S]*?RISC-V[\s\S]*?<\/h1>/.test(intro),
-        'the headline should state the specialty',
-    )
-    assert.match(intro, /firmware/i)
-    assert.match(intro, /Banana Pi BPI-F3/)
-    assert.match(intro, /Boot seL4/)
-    for (const href of [
-        'https://github.com/seL4/seL4/pull/1535',
-        'https://github.com/seL4/util_libs/pull/202',
-        'https://projects.eclipse.org/projects/iot.threadx/CM/akifejaz',
-        'https://projects.eclipse.org/projects/openhw.atesor/who',
-    ])
-        assert.ok(intro.includes('href="' + href + '"'), href)
-    assert.ok(html.includes('src="/akif-portrait.webp"'))
-    await access('dist/akif-portrait.webp')
-    assert.ok(html.includes('property="og:image" content="https://akifejaz.dev/akif.jpg"'))
+test('home gives a short bio with a direct path to the longer personal page', async () => {
+    const home = await render('/')
+    assert.match(home, /<h1[^>]*><a href="\/">Akif Ejaz<\/a><\/h1>/)
+    const intro = home.match(/<section[^>]+id="about"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+    assert.ok(intro)
+    assert.match(intro, /<h2[^>]*>bio<\/h2>/)
+    assert.equal(intro.match(/<p>/g)?.length, 1)
+    for (const term of ['Akif Ejaz', 'systems and firmware engineer', 'RISC-V', '10xEngineers', 'Lahore'])
+        assert.ok(intro.includes(term), term)
+    assert.ok(intro.includes('href="/about/">Read more about me</a>'))
+    assert.doesNotMatch(home, /board(-small)?\.svg|<picture|<canvas|<iframe|<img |Baud rate|Boot seL4|Selected patches/)
+    for (const post of articles.slice(0, 6)) assert.ok(home.includes('href="' + post.href + '"'))
+    for (const anchor of ['threadx', 'atesor', 'crux', 'cloud'])
+        assert.ok(home.includes('/projects/#' + anchor), anchor)
+})
+
+test('about covers current work, personal projects and upstream changes', async () => {
+    const about = await render('/about/')
+    for (const term of ['<h1>About me</h1>', 'src="/akif.jpg"', 'What I’m working on', 'Outside work',
+        'Eclipse ThreadX', 'Eclipse Atesor', 'device drivers', 'Crux', '28d21dfcea01'])
+        assert.ok(about.includes(term), term)
+    for (const patch of patches) {
+        assert.ok(about.includes('href="' + patch.href + '"'), patch.title)
+        assert.ok(about.includes('<code>' + patch.ref + '</code>'), patch.ref)
+    }
+    assert.ok(about.includes('https://github.com/seL4/seL4/pull/1535'))
+    assert.ok(about.includes('https://github.com/eclipse-threadx/threadx/pull/717'))
 })
