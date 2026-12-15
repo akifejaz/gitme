@@ -708,15 +708,29 @@ body:has(dialog[open]) {
 .biography p {
     margin-top: 23px;
     color: var(--ink);
-    font-size: 19.5px;
-    line-height: 1.49;
+    font-size: clamp(1rem, .9rem + .5cqi, 1.22rem);
+    line-height: 1.52;
     letter-spacing: -.01em;
+    text-align: justify;
+    text-align-last: start;
+    overflow-wrap: anywhere;
 }
 .biography p a {
     font-weight: 470;
-    white-space: nowrap;
+    -webkit-hyphens: none;
+    hyphens: none;
 }
-.bioEnd {
+@container reading (min-width: 860px) {
+    .biography p a, .bioEnd { white-space: nowrap; }
+}
+@container reading (max-width: 540px) {
+    .biography p {
+        -webkit-hyphens: auto;
+        hyphens: auto;
+        hyphenate-limit-chars: 8 3 3;
+    }
+}
+.biography .architecture, .biography .readMore {
     white-space: nowrap;
 }
 .biography .readMore {
@@ -904,9 +918,6 @@ p a:hover {
     .entries .venue {
         font-size: 14px;
     }
-    .homeIndex p {
-        font-size: 18px;
-    }
 }
 @container reading (max-width: 680px) {
     .mast {
@@ -917,10 +928,6 @@ p a:hover {
     }
     .homeIndex {
         margin: 24px 0 38px;
-    }
-    .homeIndex p {
-        font-size: 17px;
-        line-height: 1.54;
     }
     .biography p {
         margin-top: 16px;

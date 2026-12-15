@@ -35,7 +35,8 @@ export default function HomePage() {
                     Akif Ejaz is a systems and firmware engineer in Lahore, Pakistan. He’s interested in
                     computer architecture, operating systems, and what it takes to run AI models on everyday
                     hardware. He’s currently a Senior Engineer at <a href="https://10xengineers.ai/">10xEngineers</a>.
-                    At the Eclipse Foundation, he maintains the RISC-V ports of <a href={committer}>Eclipse ThreadX</a>{' '}
+                    At the Eclipse Foundation, he maintains the <span className="architecture">RISC-V</span> ports of{' '}
+                    <a href={committer}>Eclipse ThreadX</a>{' '}
                     and is the project lead for <a href={lead}>Eclipse Atesor</a>. He loves contributing to
                     open source and writing about{' '}
                     <span className="bioEnd">
