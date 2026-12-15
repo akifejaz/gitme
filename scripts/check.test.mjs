@@ -65,8 +65,10 @@ test('home gives a short bio with a direct path to the longer personal page', as
     assert.ok(intro)
     assert.match(intro, /<h2[^>]*>bio<\/h2>/)
     assert.equal(intro.match(/<p>/g)?.length, 1)
-    for (const term of ['Akif Ejaz', 'systems and firmware engineer', 'RISC-V', '10xEngineers', 'Lahore'])
+    for (const term of ['Akif Ejaz', 'systems and firmware engineer', 'Lahore', 'computer architecture',
+        'operating systems', 'AI models', 'systems programming'])
         assert.ok(intro.includes(term), term)
+    assert.doesNotMatch(intro, /10xEngineers|Cloud-V|ThreadX|Atesor/)
     assert.ok(intro.includes('href="/about/">Read more about me</a>'))
     assert.doesNotMatch(home, /board(-small)?\.svg|<picture|<canvas|<iframe|<img |Baud rate|Boot seL4|Selected patches/)
     for (const post of articles.slice(0, 6)) assert.ok(home.includes('href="' + post.href + '"'))
@@ -76,7 +78,7 @@ test('home gives a short bio with a direct path to the longer personal page', as
 
 test('about covers current work, personal projects and upstream changes', async () => {
     const about = await render('/about/')
-    for (const term of ['<h1>About me</h1>', 'src="/akif.jpg"', 'What I’m working on', 'Outside work',
+    for (const term of ['<h1>About me</h1>', 'src="/akif.jpg"', 'What I’m working on', 'Outside work', '10xEngineers',
         'Eclipse ThreadX', 'Eclipse Atesor', 'device drivers', 'Crux', '28d21dfcea01'])
         assert.ok(about.includes(term), term)
     for (const patch of patches) {

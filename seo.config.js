@@ -7,7 +7,7 @@ const escape = (s) =>
 
 export function head(path) {
     const [label, summary] = pages[path]
-    const title = escape(path === '/' ? 'Akif Ejaz · Senior Systems & Firmware Engineer' : label + ' · Akif Ejaz')
+    const title = escape(path === '/' ? 'Akif Ejaz · Systems, firmware, and AI' : label + ' · Akif Ejaz')
     const url = origin + path
     const schema = {
         '@context': 'https://schema.org',
@@ -21,8 +21,10 @@ export function head(path) {
             name: person.name,
             url: origin + '/',
             image: origin + '/akif.jpg',
-            jobTitle: 'Senior Engineer',
-            worksFor: { '@type': 'Organization', name: '10xEngineers' },
+            ...(path === '/about/' && {
+                jobTitle: 'Senior Engineer',
+                worksFor: { '@type': 'Organization', name: '10xEngineers' },
+            }),
             alumniOf: { '@type': 'CollegeOrUniversity', name: 'Information Technology University, Lahore' },
             sameAs: [person.github, person.linkedin, person.medium, person.research, committer],
         },

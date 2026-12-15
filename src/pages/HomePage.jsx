@@ -15,11 +15,10 @@ export default function HomePage() {
             <section id="about" className="biography" aria-labelledby="bio-title">
                 <h2 id="bio-title">bio</h2>
                 <p>
-                    Akif Ejaz is a systems and firmware engineer based in Lahore, Pakistan. He’s interested in
-                    what happens between switching on a computer and running its first program. At 10xEngineers,
-                    he works to make RISC-V hardware easier to use by porting operating systems and giving
-                    developers access to real boards through Cloud-V. He writes about embedded systems,
-                    Linux, and AI.
+                    Akif Ejaz is a systems and firmware engineer in Lahore, Pakistan. He’s interested in
+                    computer architecture, operating systems, and what it takes to run AI models on everyday
+                    hardware. He wants to make systems programming easier to learn by sharing explanations
+                    and experiments that people can try on their own computers.
                 </p>
                 <a className="readMore" href="/about/">Read more about me</a>
             </section>

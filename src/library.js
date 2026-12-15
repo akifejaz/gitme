@@ -295,7 +295,7 @@ export const patches = [
 export const pages = {
     '/': [
         'Akif Ejaz',
-        'Akif Ejaz is a systems and firmware engineer in Lahore, Pakistan. His writing and open-source projects cover embedded systems, RISC-V, Linux, and AI.',
+        'Akif Ejaz writes about computer architecture, operating systems, and AI. He shares code and experiments to help people learn systems programming.',
     ],
     '/writing/': [
         'Writing & talks',
