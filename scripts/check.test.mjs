@@ -31,8 +31,7 @@ test('archive and project directory contain every entry', async () => {
     for (const post of articles) assert.ok(archive.includes(post.href), post.href)
     for (const project of projects) assert.ok(catalog.includes('id="' + project.id + '"'))
     assert.equal((await readFile('dist/CNAME', 'utf8')).trim(), 'akifejaz.dev')
-    for (const file of ['robots.txt', 'llms.txt', 'feed.xml', 'sitemap.xml', 'sketches.webp'])
-        await access('dist/' + file)
+    for (const file of ['robots.txt', 'llms.txt', 'feed.xml', 'sitemap.xml']) await access('dist/' + file)
 })
 test('opening board takes four legal slides', () => {
     let board = opening
@@ -59,17 +58,25 @@ test('shuffled boards are valid, unsolved, and reachable', () => {
     }
 })
 
-test('the homepage ships a portrait and writing sketches for both themes', async () => {
+test('the introduction connects the board demo to Akif’s engineering work', async () => {
     const html = await render('/')
-    const styleUrl = html.match(/href="(\/assets\/[^"]+\.css)"/)?.[1]
-    assert.ok(styleUrl, 'homepage stylesheet missing')
-    const css = await readFile('dist' + styleUrl, 'utf8')
-    for (const base of ['akif-at-work', 'sketches']) {
-        for (const suffix of ['', '-dark']) {
-            const path = '/' + base + suffix + '.webp'
-            assert.ok((html + css).includes(path), 'no reference to ' + path)
-            const image = await readFile('dist' + path)
-            assert.equal(image.toString('ascii', 8, 12), 'WEBP', path)
-        }
-    }
+    const intro = html.match(/<section[^>]+id="about"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+    assert.ok(intro, 'missing introduction')
+    assert.ok(
+        /<h1[\s\S]*?operating systems[\s\S]*?RISC-V[\s\S]*?<\/h1>/.test(intro),
+        'the headline should state the specialty',
+    )
+    assert.match(intro, /firmware/i)
+    assert.match(intro, /Banana Pi BPI-F3/)
+    assert.match(intro, /Boot seL4/)
+    for (const href of [
+        'https://github.com/seL4/seL4/pull/1535',
+        'https://github.com/seL4/util_libs/pull/202',
+        'https://projects.eclipse.org/projects/iot.threadx/CM/akifejaz',
+        'https://projects.eclipse.org/projects/openhw.atesor/who',
+    ])
+        assert.ok(intro.includes('href="' + href + '"'), href)
+    assert.ok(html.includes('src="/akif-portrait.webp"'))
+    await access('dist/akif-portrait.webp')
+    assert.ok(html.includes('property="og:image" content="https://akifejaz.dev/akif.jpg"'))
 })

@@ -7,7 +7,7 @@ const escape = (s) =>
 
 export function head(path) {
     const [label, summary] = pages[path]
-    const title = escape(path === '/' ? 'Akif Ejaz · Systems & firmware engineer' : label + ' · Akif Ejaz')
+    const title = escape(path === '/' ? 'Akif Ejaz · Senior Systems & Firmware Engineer' : label + ' · Akif Ejaz')
     const url = origin + path
     const schema = {
         '@context': 'https://schema.org',
@@ -35,9 +35,9 @@ export function head(path) {
         '<meta property="og:url" content="' + url + '">',
         '<meta property="og:description" content="' + escape(summary) + '">',
         '<meta property="og:type" content="website">',
-        '<meta property="og:image" content="' + origin + '/akif-ejaz.jpg">',
-        '<meta property="og:image:alt" content="Akif examining a circuit board at his desk in Lahore">',
-        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta property="og:image" content="' + origin + '/akif.jpg">',
+        '<meta property="og:image:alt" content="Akif Ejaz">',
+        '<meta name="twitter:card" content="summary">',
         '<script type="application/ld+json">' +
             JSON.stringify(schema).replaceAll('<', '\\u003c') +
             '</script>',

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Asterisk, Moon, Search, Sun, X, Menu, ArrowRight } from 'lucide-react'
+import { ArrowUpRight, Moon, Search, Sun, X, Menu, ArrowRight } from 'lucide-react'
 import { articles, projects, pages } from '../library.js'
 import { person } from '../../userConfig.js'
 
@@ -112,8 +112,10 @@ export default function SiteHeader({ route }) {
                 if (e.key === 'Escape') setExpanded(false)
             }}
         >
-            <a className="brand" href="/">
-                <Asterisk aria-hidden="true" strokeWidth={2.9} />
+            <a className="brand" href="/" aria-label="Akif Ejaz home">
+                <span>
+                    <img src="/akif-portrait.webp" alt="" width="1040" height="1040" />
+                </span>{' '}
                 Akif Ejaz
             </a>
             <nav aria-label="Main" id="nav" className={expanded ? 'expanded' : ''}>

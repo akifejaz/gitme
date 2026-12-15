@@ -279,7 +279,7 @@ export const projects = [
 export const pages = {
     '/': [
         'Akif Ejaz',
-        'I’m a systems and firmware engineer in Lahore. Here’s what I’m building, writing and learning about RISC-V, operating systems and open source.',
+        'I write firmware and device drivers for RISC-V at 10xEngineers in Lahore. I lead Eclipse Atesor, contribute to ThreadX and ported seL4 to the Banana Pi BPI-F3.',
     ],
     '/writing/': [
         'Writing & talks',
