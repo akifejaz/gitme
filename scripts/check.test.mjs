@@ -231,3 +231,18 @@ test('writing categories have distinct HTML, stable URLs and direct links to eve
         for (const item of items) assert.ok(html.includes('href="' + item.href + '"'), item.href)
     }
 })
+
+test('the published CV matches the source PDF and every page and Ask use its stable URL', async () => {
+    const { person } = await import('../userConfig.js')
+    const { findAnswer } = await import('../src/ask.js')
+    assert.equal(person.cv, '/cv/akifejaz.pdf')
+    const pdf = await readFile('dist' + person.cv)
+    assert.equal(pdf.subarray(0, 5).toString(), '%PDF-')
+    assert.ok(pdf.subarray(-1024).includes('%%EOF'))
+    assert.ok(pdf.equals(await readFile('public' + person.cv)))
+    for (const path of Object.keys(pages)) {
+        const html = await render(path)
+        assert.ok(html.includes('href="' + person.cv + '">CV</a>'), path)
+    }
+    assert.ok(findAnswer('Where can I get your CV?').links.some(([, url]) => url === person.cv))
+})
