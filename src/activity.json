@@ -1,0 +1,584 @@
+[
+ [
+  "chore: clean up dead code, test leaks/guards, unused deps, and orphaned cache keys",
+  "https://github.com/eclipse-atesor/atesor/pull/33",
+  "2026-12-08",
+  "open"
+ ],
+ [
+  "downloads: match owner-prefixed zip names to the catalog and recipes",
+  "https://github.com/eclipse-atesor/project-website/pull/1",
+  "2026-11-16",
+  "merged"
+ ],
+ [
+  "Use the learned data in each run, and fix the batch and native flow",
+  "https://github.com/eclipse-atesor/atesor/pull/32",
+  "2026-11-02",
+  "merged"
+ ],
+ [
+  "add links/description",
+  "https://github.com/eclipse-atesor/.eclipsefdn/pull/2",
+  "2026-10-20",
+  "merged"
+ ],
+ [
+  "add llm I/O optimization",
+  "https://github.com/eclipse-atesor/atesor/pull/31",
+  "2026-10-17",
+  "merged"
+ ],
+ [
+  "Add packages optimization feature ",
+  "https://github.com/eclipse-atesor/atesor/pull/30",
+  "2026-10-13",
+  "merged"
+ ],
+ [
+  "Add a Products section linking the studio's live products",
+  "https://github.com/cognitionsync/cognitionsync/pull/2",
+  "2026-10-01",
+  "merged"
+ ],
+ [
+  " RISC-V Native machines support",
+  "https://github.com/eclipse-atesor/atesor/pull/29",
+  "2026-09-30",
+  "merged"
+ ],
+ [
+  "regression workflow & new tests",
+  "https://github.com/eclipse-atesor/atesor/pull/28",
+  "2026-09-17",
+  "merged"
+ ],
+ [
+  "Enabled the RISC-V regression suite in CI for QEMU targets",
+  "https://github.com/eclipse-threadx/threadx/pull/717",
+  "2026-09-10",
+  "merged"
+ ],
+ [
+  "Enable the RISC-V regression suite in CI",
+  "https://github.com/akifejaz/threadx/pull/3",
+  "2026-09-10",
+  "open"
+ ],
+ [
+  "LLM preflight and artifacts build revision",
+  "https://github.com/eclipse-atesor/atesor/pull/27",
+  "2026-09-08",
+  "merged"
+ ],
+ [
+  "riscv64: spec compliance and regression test fix",
+  "https://github.com/eclipse-threadx/threadx/pull/698",
+  "2026-09-07",
+  "merged"
+ ],
+ [
+  "Resolve chapter links against the page, not the version root",
+  "https://github.com/akifejaz/riscv-all-skill/pull/1",
+  "2026-09-04",
+  "merged"
+ ],
+ [
+  "riscv32: spec compliance and regression test fix",
+  "https://github.com/eclipse-threadx/threadx/pull/691",
+  "2026-09-03",
+  "merged"
+ ],
+ [
+  "Point the landing page at the Edge Add-ons listing",
+  "https://github.com/akifejaz/docs-upcraft/pull/1",
+  "2026-08-31",
+  "merged"
+ ],
+ [
+  "🛑 DocuMind is down",
+  "https://github.com/cognitionsync/uptime/issues/2",
+  "2026-08-27",
+  "closed"
+ ],
+ [
+  "Zalasr address fault exception",
+  "https://github.com/riscv-software-src/riscv-isa-sim/pull/2395",
+  "2026-08-27",
+  "merged"
+ ],
+ [
+  "Zalasr lw.aq and sw.rl are succeed instead of trapping when Zicclsm is enabled",
+  "https://github.com/riscv-software-src/riscv-isa-sim/issues/2392",
+  "2026-08-25",
+  "closed"
+ ],
+ [
+  "sign-extend zfinx single-precision results on RV64",
+  "https://github.com/riscv-software-src/riscv-isa-sim/pull/2391",
+  "2026-08-25",
+  "merged"
+ ],
+ [
+  "RV64 Zfinx zero-extends a single-precision result instead of sign-extending it",
+  "https://github.com/riscv-software-src/riscv-isa-sim/issues/2390",
+  "2026-08-25",
+  "closed"
+ ],
+ [
+  "gate Zabha and Zacas on misa.A",
+  "https://github.com/riscv-software-src/riscv-isa-sim/pull/2388",
+  "2026-08-24",
+  "merged"
+ ],
+ [
+  "Zabha and Zacas stay enabled after software clears misa.A",
+  "https://github.com/riscv-software-src/riscv-isa-sim/issues/2387",
+  "2026-08-24",
+  "open"
+ ],
+ [
+  "cm.popret clear bit 0 of the return address",
+  "https://github.com/riscv-software-src/riscv-isa-sim/pull/2385",
+  "2026-08-22",
+  "merged"
+ ],
+ [
+  "cm.popret calls abort() when the popped return address is odd",
+  "https://github.com/riscv-software-src/riscv-isa-sim/issues/2383",
+  "2026-08-21",
+  "closed"
+ ],
+ [
+  "🛑 CognitionSync (www redirect) is down",
+  "https://github.com/cognitionsync/uptime/issues/1",
+  "2026-08-16",
+  "closed"
+ ],
+ [
+  "add LLM preflight test / safeguard for rate-limit ",
+  "https://github.com/eclipse-atesor/atesor/pull/26",
+  "2026-08-10",
+  "merged"
+ ],
+ [
+  "feat: self-host deployment and SEO foundation",
+  "https://github.com/cognitionsync/cognitionsync/pull/1",
+  "2026-08-09",
+  "open"
+ ],
+ [
+  "harden cmds verif, close resource leaks, add release workflow",
+  "https://github.com/eclipse-atesor/atesor/pull/25",
+  "2026-08-07",
+  "merged"
+ ],
+ [
+  "Release",
+  "https://github.com/eclipse-atesor/atesor/pull/24",
+  "2026-08-05",
+  "merged"
+ ],
+ [
+  "Release",
+  "https://github.com/eclipse-atesor/atesor/pull/20",
+  "2026-07-14",
+  "merged"
+ ],
+ [
+  "Refresh organization README to clearly present Cloud-V’s mission and platform scope",
+  "https://github.com/Cloud-V-10xE/.github/pull/1",
+  "2026-07-07",
+  "open"
+ ],
+ [
+  "fix(ci): retry workflow fails on renamed helper scripts",
+  "https://github.com/eclipse-atesor/atesor/pull/17",
+  "2026-07-03",
+  "closed"
+ ],
+ [
+  "Release",
+  "https://github.com/eclipse-atesor/atesor/pull/11",
+  "2026-06-22",
+  "merged"
+ ],
+ [
+  "Add CI support and adash release dashboard ",
+  "https://github.com/eclipse-atesor/atesor/pull/10",
+  "2026-06-11",
+  "merged"
+ ],
+ [
+  "Ci dev",
+  "https://github.com/eclipse-atesor/atesor/pull/9",
+  "2026-06-11",
+  "merged"
+ ],
+ [
+  "Ci dev",
+  "https://github.com/eclipse-atesor/atesor/pull/8",
+  "2026-06-03",
+  "closed"
+ ],
+ [
+  "Dev: Add the last-try path in graph.py & updated the README",
+  "https://github.com/eclipse-atesor/atesor/pull/7",
+  "2026-06-03",
+  "merged"
+ ],
+ [
+  "Debian/Ubuntu Docker Test Support",
+  "https://github.com/eclipse-atesor/atesor/pull/6",
+  "2026-06-01",
+  "merged"
+ ],
+ [
+  "Add RISC-V board Bananapi BPI-F3 (SpacemiT K1 SoC) BSP Support ",
+  "https://github.com/eclipse-threadx/threadx/pull/531",
+  "2026-05-15",
+  "merged"
+ ],
+ [
+  "C/C++, Cmake, CMakelists.txt build system support",
+  "https://github.com/eclipse-atesor/atesor/pull/5",
+  "2026-05-12",
+  "merged"
+ ],
+ [
+  "Add regression test BSP, build scripts, and CI for RV32/RV64",
+  "https://github.com/eclipse-threadx/threadx/pull/526",
+  "2026-04-28",
+  "merged"
+ ],
+ [
+  "Add comprehensive test coverage across all modules (289 new tests)",
+  "https://github.com/eclipse-atesor/atesor/pull/4",
+  "2026-04-23",
+  "closed"
+ ],
+ [
+  "minor issues fix & readme udpate",
+  "https://github.com/eclipse-atesor/atesor/pull/3",
+  "2026-04-23",
+  "merged"
+ ],
+ [
+  "Add self-learning, LLM audit/logging",
+  "https://github.com/eclipse-atesor/atesor/pull/2",
+  "2026-04-22",
+  "merged"
+ ],
+ [
+  "added few-shot memory and examples for agents",
+  "https://github.com/eclipse-atesor/atesor/pull/1",
+  "2026-04-01",
+  "merged"
+ ],
+ [
+  "update qemu examples as per new rv port format",
+  "https://github.com/eclipse-threadx/threadx/pull/506",
+  "2026-03-01",
+  "merged"
+ ],
+ [
+  "Remove dead code from riscv64/gnu port",
+  "https://github.com/eclipse-threadx/threadx/pull/501",
+  "2026-02-16",
+  "merged"
+ ],
+ [
+  "Improve RV64/GNU port robustness, portability, and CSR handling",
+  "https://github.com/eclipse-threadx/threadx/pull/496",
+  "2026-01-13",
+  "merged"
+ ],
+ [
+  "Add & Maintain Banana Pi BPI-F3 Board Support in SeL4 Microkernel",
+  "https://github.com/Rise-dev-appreciation/Rise-dev-appreciation/issues/25",
+  "2026-01-07",
+  "closed"
+ ],
+ [
+  "Add RISC-V32 QEMU-virt example",
+  "https://github.com/eclipse-threadx/threadx/pull/492",
+  "2026-01-01",
+  "merged"
+ ],
+ [
+  "Add RISC-V32 arch. port layer",
+  "https://github.com/eclipse-threadx/threadx/pull/490",
+  "2025-12-23",
+  "merged"
+ ],
+ [
+  "Add Banana Pi BPI-F3",
+  "https://github.com/seL4/docs/pull/310",
+  "2025-11-27",
+  "merged"
+ ],
+ [
+  "Facing Issues with BPI F3 Timer Driver",
+  "https://github.com/seL4/util_libs/issues/203",
+  "2025-11-07",
+  "closed"
+ ],
+ [
+  "Add Support for Banana Pi BPI-F3",
+  "https://github.com/seL4/util_libs/pull/202",
+  "2025-11-03",
+  "merged"
+ ],
+ [
+  "Skip one or more tests option in sel4test",
+  "https://github.com/seL4/sel4test/issues/149",
+  "2025-10-31",
+  "closed"
+ ],
+ [
+  "Add support for the Banana Pi BPI-F3",
+  "https://github.com/seL4/seL4_tools/pull/240",
+  "2025-10-29",
+  "merged"
+ ],
+ [
+  "Add support for the Banana Pi BPI-F3  ",
+  "https://github.com/seL4/seL4/pull/1535",
+  "2025-10-28",
+  "merged"
+ ],
+ [
+  "Revert \"Add support for the Banana Pi BPI-F3 board (Spacemit K1 SoC)\"",
+  "https://github.com/akifejaz/seL4/pull/2",
+  "2025-10-28",
+  "merged"
+ ],
+ [
+  "Add support for the Banana Pi BPI-F3 board (Spacemit K1 SoC)",
+  "https://github.com/akifejaz/seL4/pull/1",
+  "2025-10-28",
+  "merged"
+ ],
+ [
+  "[Question]: Add RISC-V support",
+  "https://github.com/amazonlinux/container-images/issues/138",
+  "2025-09-04",
+  "closed"
+ ],
+ [
+  "Add RISC-V host support",
+  "https://github.com/owasp-amass/amass/pull/1080",
+  "2025-09-03",
+  "open"
+ ],
+ [
+  "Add RISC-V support for amass",
+  "https://github.com/owasp-amass/amass/issues/1079",
+  "2025-09-03",
+  "open"
+ ],
+ [
+  "Add RISC-V support for more packages",
+  "https://github.com/pkgforge/soarpkgs/pull/214",
+  "2025-09-03",
+  "merged"
+ ],
+ [
+  "Add RISC-V Host Support",
+  "https://github.com/aliyun/aliyun-cli/pull/1260",
+  "2025-09-02",
+  "open"
+ ],
+ [
+  "Add RISC-V Arch. Build Support ",
+  "https://github.com/ip7z/7zip/pull/153",
+  "2025-09-01",
+  "open"
+ ],
+ [
+  "Add RISC-V Support for 7-Zip",
+  "https://github.com/ip7z/7zip/issues/152",
+  "2025-09-01",
+  "open"
+ ],
+ [
+  "Replace Jenkins Cloud-V pipeline with GitHub Actions RISC-V native build",
+  "https://github.com/alitariq4589/llama.cpp/pull/2",
+  "2025-08-13",
+  "merged"
+ ],
+ [
+  "Replace Jenkins Cloud-V pipeline with GitHub Actions RISC-V native build",
+  "https://github.com/ggml-org/llama.cpp/pull/15287",
+  "2025-08-13",
+  "closed"
+ ],
+ [
+  "RISC-V Based CPU Performace",
+  "https://github.com/phoronix-test-suite/phoronix-test-suite/issues/861",
+  "2025-07-25",
+  "open"
+ ],
+ [
+  "Getting 'Illegal instruction (core dumped)' on RISCV Board",
+  "https://github.com/camel-cdr/rvv-bench/issues/21",
+  "2025-07-21",
+  "closed"
+ ],
+ [
+  "removed cron trigger",
+  "https://github.com/akifejaz/obs-studio/pull/1",
+  "2025-07-12",
+  "merged"
+ ],
+ [
+  "flutterpi_tool unable to detect display for RISCV Board ",
+  "https://github.com/ardera/flutterpi_tool/issues/60",
+  "2025-07-08",
+  "closed"
+ ],
+ [
+  "updated for saving into JPG",
+  "https://github.com/obsproject/obs-studio/pull/12307",
+  "2025-06-22",
+  "closed"
+ ],
+ [
+  "Support for eew!=sew cases for unitstride/strided load instructions",
+  "https://github.com/chipsalliance/riscv-vector-tests/pull/73",
+  "2025-06-21",
+  "open"
+ ],
+ [
+  "Generate Load/Store tests where EEW!=SEW",
+  "https://github.com/chipsalliance/riscv-vector-tests/issues/72",
+  "2025-05-28",
+  "open"
+ ],
+ [
+  "xhci dbc controller fix",
+  "https://github.com/LuminousTrout/xhci-dbc-lib/pull/1",
+  "2025-03-19",
+  "open"
+ ],
+ [
+  "RISCV-V RVV Extension Support in Zephyr ",
+  "https://github.com/zephyrproject-rtos/zephyr/issues/82131",
+  "2024-11-27",
+  "open"
+ ],
+ [
+  "MMU Support for RISCV Arch",
+  "https://github.com/zephyrproject-rtos/zephyr/issues/81717",
+  "2024-11-21",
+  "closed"
+ ],
+ [
+  "Reduce Heap Size to limit within give Address space of dts",
+  "https://github.com/zephyrproject-rtos/zephyr/issues/80844",
+  "2024-11-04",
+  "closed"
+ ],
+ [
+  "unable to build my custom board ",
+  "https://github.com/zephyrproject-rtos/zephyr/issues/80602",
+  "2024-10-30",
+  "closed"
+ ],
+ [
+  "Piepeline fix & saving logs in artifacts",
+  "https://github.com/hamza-akhtar-dev/pak-rv-core/pull/30",
+  "2024-10-21",
+  "merged"
+ ],
+ [
+  "prefetch i/r/w encoding overlaps with ORI instr",
+  "https://github.com/riscvarchive/riscv-CMOs/issues/68",
+  "2024-10-20",
+  "open"
+ ],
+ [
+  "Updated README with supported Vector Cryptography Extensions",
+  "https://github.com/riscv-software-src/riscv-isa-sim/pull/1679",
+  "2024-05-27",
+  "merged"
+ ],
+ [
+  "Facing Issue running Zvbb RVV Cryptography Instructions",
+  "https://github.com/riscv-software-src/riscv-isa-sim/issues/1676",
+  "2024-05-23",
+  "closed"
+ ],
+ [
+  "for VLEN=2048 test script gives errors.",
+  "https://github.com/chipsalliance/riscv-vector-tests/issues/37",
+  "2024-03-26",
+  "closed"
+ ],
+ [
+  "Custom tests generation",
+  "https://github.com/chipsalliance/riscv-vector-tests/issues/36",
+  "2024-03-26",
+  "closed"
+ ],
+ [
+  "added tests dir, updated test paths for compliance",
+  "https://github.com/hamza-akhtar-dev/pak-rv-core/pull/24",
+  "2023-11-27",
+  "merged"
+ ],
+ [
+  "update submodule paths as per new dir. structure. ",
+  "https://github.com/AhsanAliUet/riscof_compliance/issues/1",
+  "2023-11-20",
+  "open"
+ ],
+ [
+  "build drivers standalone, without kernel ",
+  "https://github.com/pulp-platform/pulp-freertos/issues/9",
+  "2023-11-16",
+  "open"
+ ],
+ [
+  "added tests dir. & setup the basic makefile for future use",
+  "https://github.com/hamza-akhtar-dev/pak-rv-core/pull/23",
+  "2023-11-13",
+  "closed"
+ ],
+ [
+  "latest SW support for pulpissimo",
+  "https://github.com/pulp-platform/pulpissimo/issues/398",
+  "2023-10-13",
+  "open"
+ ],
+ [
+  "Added support of riscof comliance testing.",
+  "https://github.com/chipsalliance/Cores-VeeR-EH1/pull/112",
+  "2022-11-28",
+  "open"
+ ],
+ [
+  "Contains the Employee DB : With CRUD Func & Classes/Enums",
+  "https://github.com/akifejaz/In-Memory-Database-CPP/pull/4",
+  "2022-08-24",
+  "merged"
+ ],
+ [
+  "In mem db using classes",
+  "https://github.com/akifejaz/In-Memory-Database-CPP/pull/3",
+  "2022-08-23",
+  "merged"
+ ],
+ [
+  "Merge pull request #1 from akifejaz/main",
+  "https://github.com/akifejaz/In-Memory-Database-CPP/pull/2",
+  "2022-08-23",
+  "merged"
+ ],
+ [
+  "Update README.md",
+  "https://github.com/akifejaz/In-Memory-Database-CPP/pull/1",
+  "2022-08-23",
+  "merged"
+ ]
+]

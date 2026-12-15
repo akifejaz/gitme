@@ -1,18 +1,19 @@
-// Pre-hydration theme swap. Loaded synchronously in <head> so it runs
-// before React paints - avoids FOUC when the user's saved theme differs
-// from the default. Kept OUT of index.html so the page CSP can drop
-// 'unsafe-inline' from script-src.
-(function () {
-    try {
-        var saved = localStorage.getItem('gitme-theme');
-        var prefersLight =
-            window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: light)').matches;
-        var theme = saved || (prefersLight ? 'light' : 'dark');
-        var r = document.documentElement;
-        r.classList.remove('light', 'dark');
-        r.classList.add(theme);
-    } catch (e) {
-        /* private-mode / disabled storage - fall through, default theme wins */
-    }
-})();
+// Apply the reader's saved preference before first paint.
+try {
+    if (localStorage.getItem('gitme-theme') === 'dark') document.documentElement.classList.add('dark')
+} catch {}
+
+const redirects = {
+    '#publications': '/writing/#research',
+    '#certifications': '/about/#certifications',
+    '#experience': '/about/#experience',
+    '#education': '/about/#education',
+    '#skills': '/about/#skills',
+    '#orgs': '/profile/',
+    '#now': '/profile/',
+    '#faq': '/about/',
+    '#contact': '/about/#contact',
+}
+if (['/', '/home', '/home/'].includes(location.pathname) && Object.hasOwn(redirects, location.hash)) {
+    location.replace(redirects[location.hash])
+}
